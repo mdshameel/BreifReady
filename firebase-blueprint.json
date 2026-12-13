@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "WorkspaceProfile": {
+      "title": "WorkspaceProfile",
+      "description": "Per-account workspace identity, settings, team members, and roles scoped privately to a single authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "workspaceMode": { "type": "string", "enum": ["company", "freelancer"] },
+        "settings": { "type": "object" },
+        "teamMembers": { "type": "array" },
+        "studioRoles": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "workspaceName",
+        "workspaceMode",
+        "settings",
+        "teamMembers",
+        "studioRoles",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A BriefReady client requirements project owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "workspaceMode": { "type": "string", "enum": ["company", "freelancer"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["active", "draft", "archived"] },
+        "sourceCount": { "type": "number" },
+        "confirmedCount": { "type": "number" },
+        "unclearCount": { "type": "number" },
+        "missingCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "workspaceName",
+        "workspaceMode",
+        "name",
+        "clientName",
+        "description",
+        "status",
+        "sourceCount",
+        "confirmedCount",
+        "unclearCount",
+        "missingCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Source": {
+      "title": "Source",
+      "description": "A raw client communication input belonging to a project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["text", "file", "audio", "video", "transcript"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "status": { "type": "string", "enum": ["uploaded", "processing", "ready", "failed"] },
+        "text": { "type": "string", "maxLength": 200000 },
+        "meta": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "ownerId",
+        "type",
+        "name",
+        "status",
+        "text",
+        "meta",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Section": {
+      "title": "Section",
+      "description": "A customizable grouping column/section for organizing requirements within a project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "order": { "type": "number" },
+        "assigneeId": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "ownerId",
+        "name",
+        "order",
+        "assigneeId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Requirement": {
+      "title": "Requirement",
+      "description": "A structured requirement extracted from sources or added manually, keeping category, reviewed, completed, and clientConfirmed strictly separate.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["confirmed", "unclear", "missing"] },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "location": { "type": "string", "maxLength": 160 },
+        "quote": { "type": "string", "maxLength": 2000 },
+        "quoteVerified": { "type": "boolean" },
+        "decisionNeeded": { "type": "string", "maxLength": 1000 },
+        "questionForClient": { "type": "string", "maxLength": 1000 },
+        "sectionId": { "type": "string", "maxLength": 128 },
+        "assigneeId": { "type": "string", "maxLength": 80 },
+        "origin": { "type": "string", "enum": ["ai", "manual"] },
+        "reviewed": { "type": "boolean" },
+        "completed": { "type": "boolean" },
+        "clientConfirmed": { "type": "string", "enum": ["not_sent", "awaiting", "confirmed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "ownerId",
+        "title",
+        "description",
+        "category",
+        "sourceId",
+        "location",
+        "quote",
+        "quoteVerified",
+        "decisionNeeded",
+        "questionForClient",
+        "sectionId",
+        "assigneeId",
+        "origin",
+        "reviewed",
+        "completed",
+        "clientConfirmed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectDocument": {
+      "title": "ProjectDocument",
+      "description": "Editable specification document content for a project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "overview": { "type": "string", "maxLength": 10000 },
+        "scope": { "type": "string", "maxLength": 10000 },
+        "timeline": { "type": "string", "maxLength": 2000 },
+        "budget": { "type": "string", "maxLength": 2000 },
+        "customNotes": { "type": "string", "maxLength": 10000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "ownerId",
+        "overview",
+        "scope",
+        "timeline",
+        "budget",
+        "customNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}/workspace/{docId}": {
+      "schema": { "$ref": "#/entities/WorkspaceProfile" },
+      "description": "Single per-account workspace profile document (docId == 'main') storing workspace identity, mode, settings, team members, and roles."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Top-level collection of BriefReady projects scoped to their ownerId."
+    },
+    "/projects/{projectId}/sources/{sourceId}": {
+      "schema": { "$ref": "#/entities/Source" },
+      "description": "Client input sources belonging to a project."
+    },
+    "/projects/{projectId}/sections/{sectionId}": {
+      "schema": { "$ref": "#/entities/Section" },
+      "description": "Custom requirement grouping sections belonging to a project."
+    },
+    "/projects/{projectId}/requirements/{requirementId}": {
+      "schema": { "$ref": "#/entities/Requirement" },
+      "description": "Structured project requirements belonging to a project."
+    },
+    "/projects/{projectId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/ProjectDocument" },
+      "description": "Editable specification document belonging to a project."
+    }
+  }
+}

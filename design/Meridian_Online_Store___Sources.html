@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sources — Meridian Online Store — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d12cb4e37ac35e04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F6F5F0',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEE7',
+        'on-surface': '#292A27',
+        'on-surface-secondary': '#5E5F57',
+        'secondary-text': '#777870',
+        'outline': '#E8E6DE',
+        'outline-strong': '#C7C7BE',
+        'primary': '#4A6785',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#12324E',
+        'secondary': '#7A9A84',
+        'on-secondary': '#173122',
+        'secondary-container': '#EBF3EE',
+        'on-secondary-container': '#193625',
+        'confirmed': '#7A9A84',
+        'confirmed-bg': '#EBF3EE',
+        'on-confirmed-bg': '#193625',
+        'unclear': '#B7893A',
+        'unclear-bg': '#FDF5E7',
+        'on-unclear-bg': '#432C00',
+        'missing': '#B5654F',
+        'missing-bg': '#FCEEEB',
+        'on-missing-bg': '#581D0D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '240px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Left Sidebar (verbatim shell from Dashboard) -->
+    <aside class="w-sidebar shrink-0 min-h-screen bg-surface border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Wordmark -->
+        <div class="flex items-center gap-sm px-sm pt-xs">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">BriefReady</span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-surface-secondary text-on-surface border border-outline transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#team" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Team</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile at Bottom -->
+      <div class="pt-lg border-t border-outline">
+        <div class="flex items-center gap-md px-sm py-xs rounded-md">
+          <div class="w-8 h-8 rounded-full bg-surface-secondary border border-outline flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">EV</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Vance</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Owner · Vance Studio</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Project Workspace -->
+    <main class="flex-1 min-w-0 p-2xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-xl">
+
+        <!-- Project Header + Top Step Bar -->
+        <header class="flex items-center justify-between gap-xl pb-lg border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change w-fit">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Projects</span>
+            </a>
+            <div class="flex items-baseline gap-md">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Meridian Online Store</h1>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Meridian Home Goods</span>
+            </div>
+          </div>
+
+          <!-- Top Step Bar: Sources, Analysis, Sections, Document -->
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Project workflow steps" class="inline-flex items-center gap-xs p-xs bg-surface-secondary border border-outline rounded-lg">
+              <button role="tab" id="step-sources" aria-selected="true" tabindex="0" class="inline-flex items-center gap-sm px-lg py-sm rounded-md bg-surface text-on-surface border border-outline shadow-[0_1px_2px_rgba(41,42,39,0.04)]">
+                <i data-lucide="folder-open" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Sources</span>
+              </button>
+              <button role="tab" id="step-analysis" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-lg py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <i data-lucide="scan-search" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Analysis</span>
+              </button>
+              <button role="tab" id="step-sections" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-lg py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Sections</span>
+              </button>
+              <button role="tab" id="step-document" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-lg py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Document</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Unified Source Collection Area -->
+        <section aria-label="Add project sources" class="bg-surface border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-lg">
+          <div class="flex items-center justify-between gap-lg">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Collect client inputs</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Gather briefs, messages, voice notes, and transcripts in one place before running analysis.</p>
+            </div>
+
+            <!-- Segmented Control: Text, Files, Audio, Video, Transcript -->
+            <div role="tablist" aria-label="Source input types" class="inline-flex items-center gap-xs p-xs bg-surface-secondary border border-outline rounded-md">
+              <button type="button" role="tab" data-mode-tab="text" aria-selected="true" class="source-mode-btn px-md py-xs rounded-sm bg-surface text-on-surface border border-outline shadow-[0_1px_2px_rgba(41,42,39,0.04)]">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Text</span>
+              </button>
+              <button type="button" role="tab" data-mode-tab="files" aria-selected="false" class="source-mode-btn px-md py-xs rounded-sm text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Files</span>
+              </button>
+              <button type="button" role="tab" data-mode-tab="audio" aria-selected="false" class="source-mode-btn px-md py-xs rounded-sm text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Audio</span>
+              </button>
+              <button type="button" role="tab" data-mode-tab="video" aria-selected="false" class="source-mode-btn px-md py-xs rounded-sm text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Video</span>
+              </button>
+              <button type="button" role="tab" data-mode-tab="transcript" aria-selected="false" class="source-mode-btn px-md py-xs rounded-sm text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Transcript</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Input Panel 1: Text (Default Selected — Paste Box Only) -->
+          <div id="input-panel-text" role="tabpanel" class="bg-background/60 border border-outline rounded-lg p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="paste-source-input" class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Paste messages or emails</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">WhatsApp, Slack, Email</span>
+              </label>
+              <textarea id="paste-source-input" rows="5" placeholder="Paste client messages, email threads, or call notes..." class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-none transition-colors duration-state-change ease-state-change"></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <i data-lucide="plus" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add pasted text</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Input Panel 2: Files (Drop Zone for PDF, DOCX, TXT) -->
+          <div id="input-panel-files" role="tabpanel" hidden class="border border-dashed border-outline-strong bg-background/60 rounded-lg p-xl flex flex-col items-center justify-center text-center gap-md">
+            <div class="w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-primary">
+              <i data-lucide="upload-cloud" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Drop documents here</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Supports PDF, DOCX, and TXT files</p>
+            </div>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <i data-lucide="folder-up" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse files</span>
+            </button>
+          </div>
+
+          <!-- Input Panel 3: Audio (Drop Zone for M4A, MP3, WAV + note) -->
+          <div id="input-panel-audio" role="tabpanel" hidden class="border border-dashed border-outline-strong bg-background/60 rounded-lg p-xl flex flex-col items-center justify-center text-center gap-md">
+            <div class="w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-primary">
+              <i data-lucide="mic" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Drop audio recordings here</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Supports M4A, MP3, and WAV files</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Transcribed before analysis</p>
+            </div>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <i data-lucide="folder-up" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse audio files</span>
+            </button>
+          </div>
+
+          <!-- Input Panel 4: Video (Drop Zone for MP4, MOV, WEBM + note) -->
+          <div id="input-panel-video" role="tabpanel" hidden class="border border-dashed border-outline-strong bg-background/60 rounded-lg p-xl flex flex-col items-center justify-center text-center gap-md">
+            <div class="w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-primary">
+              <i data-lucide="video" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Drop video recordings here</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Supports MP4, MOV, and WEBM files</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Longer videos take more time to process</p>
+            </div>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <i data-lucide="folder-up" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse video files</span>
+            </button>
+          </div>
+
+          <!-- Input Panel 5: Transcript (Paste Box + Upload for TXT or VTT) -->
+          <div id="input-panel-transcript" role="tabpanel" hidden class="grid grid-cols-12 gap-lg items-stretch">
+            <div class="col-span-7 bg-background/60 border border-outline rounded-lg p-lg flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-xs flex-1">
+                <label for="paste-transcript-input" class="flex items-center justify-between">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Paste call transcript</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Speaker labels &amp; timestamps</span>
+                </label>
+                <textarea id="paste-transcript-input" rows="4" placeholder="Paste meeting transcript text..." class="w-full flex-1 px-md py-sm rounded-md bg-surface border border-outline text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-none transition-colors duration-state-change ease-state-change"></textarea>
+              </div>
+              <div class="flex justify-end">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <i data-lucide="plus" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Add transcript</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="col-span-5 border border-dashed border-outline-strong bg-background/60 rounded-lg p-lg flex flex-col items-center justify-center text-center gap-md">
+              <div class="w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-primary">
+                <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Upload transcript file</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Supports TXT or VTT files</p>
+              </div>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <i data-lucide="folder-up" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse TXT / VTT</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Added Sources List -->
+        <section aria-label="Added sources" class="bg-surface border border-outline rounded-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] overflow-hidden">
+          <div class="px-xl py-md border-b border-outline flex items-center justify-between bg-surface">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Added sources</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">3 sources · 2 ready, 1 processing</span>
+          </div>
+
+          <ul class="divide-y divide-outline">
+            <!-- Source 1: Pasted WhatsApp thread (Ready: neutral cream + check icon) -->
+            <li class="px-xl py-lg grid grid-cols-12 items-center gap-lg">
+              <div class="col-span-5 flex items-center gap-md min-w-0">
+                <div class="w-9 h-9 rounded-md bg-surface-secondary border border-outline flex items-center justify-center shrink-0 text-on-surface-secondary">
+                  <i data-lucide="message-square" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0 flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">WhatsApp thread — Meridian Home Goods</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Pasted text</span>
+                </div>
+              </div>
+
+              <div class="col-span-2">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary tabular-nums">14 messages · 4.2 KB</span>
+              </div>
+
+              <div class="col-span-2">
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface border border-outline">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-on-surface-secondary" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Ready</span>
+                </span>
+              </div>
+
+              <div class="col-span-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Text extracted</span>
+              </div>
+
+              <div class="col-span-1 flex justify-end">
+                <button type="button" aria-label="Remove WhatsApp thread" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </li>
+
+            <!-- Source 2: Meridian_Brief_v2.pdf (Ready: neutral cream + check icon) -->
+            <li class="px-xl py-lg grid grid-cols-12 items-center gap-lg">
+              <div class="col-span-5 flex items-center gap-md min-w-0">
+                <div class="w-9 h-9 rounded-md bg-surface-secondary border border-outline flex items-center justify-center shrink-0 text-on-surface-secondary">
+                  <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0 flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Meridian_Brief_v2.pdf</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">PDF document</span>
+                </div>
+              </div>
+
+              <div class="col-span-2">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary tabular-nums">4 pages · 1.8 MB</span>
+              </div>
+
+              <div class="col-span-2">
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface border border-outline">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-on-surface-secondary" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Ready</span>
+                </span>
+              </div>
+
+              <div class="col-span-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Parsed</span>
+              </div>
+
+              <div class="col-span-1 flex justify-end">
+                <button type="button" aria-label="Remove Meridian_Brief_v2.pdf" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </li>
+
+            <!-- Source 3: Client_call_voicenote.m4a 0:28 (Processing: primary-container blue tint + spinner) -->
+            <li class="px-xl py-lg grid grid-cols-12 items-center gap-lg bg-background/40">
+              <div class="col-span-5 flex items-center gap-md min-w-0">
+                <div class="w-9 h-9 rounded-md bg-primary-container border border-primary/25 flex items-center justify-center shrink-0 text-primary">
+                  <i data-lucide="mic" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0 flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Client_call_voicenote.m4a</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Voice note</span>
+                </div>
+              </div>
+
+              <div class="col-span-2">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary tabular-nums">0:28 · 640 KB</span>
+              </div>
+
+              <div class="col-span-2">
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-primary border border-primary/25">
+                  <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Processing</span>
+                </span>
+              </div>
+
+              <div class="col-span-2 flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Transcribing audio...</span>
+                <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Audio transcription in progress">
+                  <div class="h-full rounded-full bg-primary" style="width: 60%"></div>
+                </div>
+              </div>
+
+              <div class="col-span-1 flex justify-end">
+                <button type="button" aria-label="Remove Client_call_voicenote.m4a" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Bottom Action Bar -->
+        <footer class="flex items-center justify-end gap-lg pt-sm">
+          <div class="flex items-center gap-xs text-on-surface-secondary">
+            <i data-lucide="info" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">
+              Analysis is available once Client_call_voicenote.m4a finishes processing.
+            </span>
+          </div>
+
+          <!-- COMPONENT: button-primary-disabled -->
+          <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary border border-primary opacity-45 cursor-not-allowed shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyze with Gemini</span>
+          </button>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const modeBtns = document.querySelectorAll('.source-mode-btn');
+      const modePanels = {
+        text: document.getElementById('input-panel-text'),
+        files: document.getElementById('input-panel-files'),
+        audio: document.getElementById('input-panel-audio'),
+        video: document.getElementById('input-panel-video'),
+        transcript: document.getElementById('input-panel-transcript')
+      };
+      const active = ['bg-surface', 'text-on-surface', 'border', 'border-outline', 'shadow-[0_1px_2px_rgba(41,42,39,0.04)]'];
+      const inactive = ['text-on-surface-secondary', 'hover:text-on-surface'];
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetMode = btn.getAttribute('data-mode-tab');
+          modeBtns.forEach(b => {
+            const isTarget = b === btn;
+            b.setAttribute('aria-selected', String(isTarget));
+            active.forEach(c => b.classList.toggle(c, isTarget));
+            inactive.forEach(c => b.classList.toggle(c, !isTarget));
+          });
+          Object.entries(modePanels).forEach(([mode, panel]) => {
+            if (!panel) return;
+            if (mode === targetMode) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Canonical source status pill variants (distinct from Confirmed/Unclear/Missing requirement tags)
+      window.renderSourceStatusPill = function (status) {
+        if (status === 'Uploaded') {
+          return '<span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-[#ECEBE6] text-on-surface-secondary border border-outline"><span data-design-text-token="label-md" class="font-label text-label-md">Uploaded</span></span>';
+        }
+        if (status === 'Processing') {
+          return '<span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-primary border border-primary/25"><i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Processing</span></span>';
+        }
+        if (status === 'Failed') {
+          return '<span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-[#F9EDED] text-[#8F2B2B] border border-[#B33A3A]/30"><i data-lucide="alert-circle" class="w-3.5 h-3.5" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Failed</span><button type="button" class="underline ml-xs font-label text-label-md">Retry</button></span>';
+        }
+        return '<span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface border border-outline"><i data-lucide="check" class="w-3.5 h-3.5 text-on-surface-secondary" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Ready</span></span>';
+      };
+
+      const stepRoutes = {
+        'step-sources': 'ProjectSources.html',
+        'step-analysis': '../project-analysis/ProjectAnalysis.html',
+        'step-sections': '../project-sections/ProjectSections.html',
+        'step-document': '../project-document/ProjectDocument.html'
+      };
+      Object.entries(stepRoutes).forEach(([id, href]) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => { window.location.href = href; });
+      });
+
+      const analyzeBtn = document.querySelector('footer button[data-component-type="button"]');
+      if (analyzeBtn) {
+        analyzeBtn.addEventListener('click', () => {
+          if (!analyzeBtn.disabled) {
+            window.location.href = '../project-analysis/ProjectAnalysis.html';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document — Meridian Online Store — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d12cb4e37ac35e04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F6F5F0',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEE7',
+        'on-surface': '#292A27',
+        'on-surface-secondary': '#5E5F57',
+        'secondary-text': '#777870',
+        'outline': '#E8E6DE',
+        'outline-strong': '#C7C7BE',
+        'primary': '#4A6785',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#12324E',
+        'secondary': '#7A9A84',
+        'on-secondary': '#173122',
+        'secondary-container': '#EBF3EE',
+        'on-secondary-container': '#193625',
+        'confirmed': '#7A9A84',
+        'confirmed-bg': '#EBF3EE',
+        'on-confirmed-bg': '#193625',
+        'unclear': '#B7893A',
+        'unclear-bg': '#FDF5E7',
+        'on-unclear-bg': '#432C00',
+        'missing': '#B5654F',
+        'missing-bg': '#FCEEEB',
+        'on-missing-bg': '#581D0D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '240px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Left Sidebar (verbatim shell) -->
+    <aside class="w-sidebar shrink-0 min-h-screen bg-surface border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-sm px-sm pt-xs">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">BriefReady</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-surface-secondary text-on-surface border border-outline transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#team" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Team</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-outline">
+        <div class="flex items-center gap-md px-sm py-xs rounded-md">
+          <div class="w-8 h-8 rounded-full bg-surface-secondary border border-outline flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">EV</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Vance</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Owner · Vance Studio</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Project Workspace -->
+    <main class="flex-1 min-w-0 p-2xl">
+      <div class="max-w-6xl mx-auto flex flex-col gap-xl">
+
+        <!-- Project Header + Top Step Bar + Export Button -->
+        <header class="flex items-center justify-between gap-lg pb-lg border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change w-fit">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Projects</span>
+            </a>
+            <div class="flex items-baseline gap-md">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Meridian Online Store</h1>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Meridian Home Goods</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <!-- Top Step Bar: Sources, Analysis, Sections, Document -->
+            <!-- COMPONENT: tabs-with-icon -->
+            <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+              <div role="tablist" aria-label="Project workflow steps" class="inline-flex items-center gap-xs p-xs bg-surface-secondary border border-outline rounded-lg">
+                <button role="tab" id="step-sources" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-md py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <i data-lucide="folder-open" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Sources</span>
+                </button>
+                <button role="tab" id="step-analysis" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-md py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <i data-lucide="scan-search" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Analysis</span>
+                </button>
+                <button role="tab" id="step-sections" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-md py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Sections</span>
+                </button>
+                <button role="tab" id="step-document" aria-selected="true" tabindex="0" class="inline-flex items-center gap-sm px-md py-sm rounded-md bg-surface text-on-surface border border-outline shadow-[0_1px_2px_rgba(41,42,39,0.04)]">
+                  <i data-lucide="file-text" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Document</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Export Primary Button -->
+            <button id="open-export-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary border border-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Export</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Document Workspace: Left Outline Rail + Center Paper Document -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+
+          <!-- Left Rail: Document Outline -->
+          <aside aria-label="Document outline" class="col-span-3 bg-surface border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+            <div class="flex items-center justify-between pb-sm border-b border-outline">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Outline</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Inline editable</span>
+            </div>
+            <nav class="flex flex-col gap-xs">
+              <a href="#sec-title" class="px-sm py-xs rounded-sm bg-surface-secondary text-on-surface font-label text-label-md">Project title</a>
+              <a href="#sec-client" class="px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Client information</a>
+              <a href="#sec-overview" class="px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Project overview</a>
+              <a href="#sec-scope" class="px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Scope of work</a>
+              <a href="#sec-confirmed" class="px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Confirmed requirements</a>
+              <a href="#sec-deliverables" class="px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Role-based deliverables</a>
+              <a href="#sec-constraints" class="px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Constraints and deadlines</a>
+              <a href="#sec-unresolved" class="px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Unresolved decisions</a>
+              <a href="#sec-questions" class="px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Questions for the client</a>
+            </nav>
+          </aside>
+
+          <!-- Center: White Paper-Style Document Page -->
+          <article aria-label="Requirements document" class="col-span-9 bg-surface border border-outline rounded-lg p-3xl shadow-[0_2px_12px_rgba(41,42,39,0.05)] flex flex-col gap-2xl max-w-4xl">
+
+            <!-- 1. Project title -->
+            <section id="sec-title" class="pb-xl border-b border-outline flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Requirements specification</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Draft · Click any text to edit</span>
+              </div>
+              <h2 contenteditable="true" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface hover:bg-background/70 focus:bg-background focus:outline-none focus:ring-1 focus:ring-primary/40 rounded-sm px-1 -mx-1">Meridian Online Store</h2>
+            </section>
+
+            <!-- 2. Client information -->
+            <section id="sec-client" class="flex flex-col gap-md">
+              <h3 contenteditable="true" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface hover:bg-background/70 focus:bg-background focus:outline-none focus:ring-1 focus:ring-primary/40 rounded-sm px-1 -mx-1">Client information</h3>
+              <div class="grid grid-cols-3 gap-lg p-lg rounded-md bg-background/60 border border-outline">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Client organization</span>
+                  <span contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md text-on-surface focus:outline-none">Meridian Home Goods</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Primary contact</span>
+                  <span contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md text-on-surface focus:outline-none">Marcus (WhatsApp &amp; Call)</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Client approval</span>
+                  <span class="inline-flex w-fit items-center px-sm py-0.5 rounded-sm bg-unclear-bg text-on-unclear-bg border border-unclear/30 font-label text-label-md">To be confirmed</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. Project overview -->
+            <section id="sec-overview" class="flex flex-col gap-sm">
+              <h3 contenteditable="true" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface hover:bg-background/70 focus:bg-background focus:outline-none focus:ring-1 focus:ring-primary/40 rounded-sm px-1 -mx-1">Project overview</h3>
+              <p contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary hover:bg-background/70 focus:bg-background focus:outline-none focus:ring-1 focus:ring-primary/40 rounded-sm px-1 -mx-1">
+                Meridian Home Goods is launching a direct-to-consumer e-commerce website across its lighting, ceramics, and textiles lines. In Meridian_Brief_v2.pdf, the client requested: &#34;Build a modern e-commerce website with a simple interface. It should be ready as soon as possible.&#34;
+              </p>
+            </section>
+
+            <!-- 4. Scope of work -->
+            <section id="sec-scope" class="flex flex-col gap-sm">
+              <h3 contenteditable="true" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface hover:bg-background/70 focus:bg-background focus:outline-none focus:ring-1 focus:ring-primary/40 rounded-sm px-1 -mx-1">Scope of work</h3>
+              <p contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary hover:bg-background/70 focus:bg-background focus:outline-none focus:ring-1 focus:ring-primary/40 rounded-sm px-1 -mx-1">
+                The initial release covers a product catalog organized by categories (lighting, ceramics, and textiles), product detail views with dimensions, care instructions, and showroom availability, and top navigation with the three main categories up front. Visual direction, launch timeline, online payment, customer accounts, product data loading, photography and copy, and shipping options remain <span class="inline-flex items-center px-sm py-0.5 rounded-sm bg-unclear-bg text-on-unclear-bg border border-unclear/30 font-label text-label-md">To be confirmed</span>.
+              </p>
+            </section>
+
+            <!-- 5. Confirmed requirements -->
+            <section id="sec-confirmed" class="flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <h3 contenteditable="true" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Confirmed requirements</h3>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Explicitly stated in sources (not client sign-off)</span>
+              </div>
+              <ul class="flex flex-col gap-sm pl-lg list-disc text-on-surface-secondary">
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Product catalog with categories:</strong> Organize catalog by lighting, ceramics, and textiles so shoppers can filter quickly (WhatsApp · 10:14).
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Product detail information:</strong> Display product dimensions, care instructions, and showroom availability without friction (PDF · p.1).
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Navigation with three main categories up front:</strong> Keep top navigation super clean with the three main product categories up front (Voice note · 0:00).
+                </li>
+              </ul>
+            </section>
+
+            <!-- 6. Role-based deliverables -->
+            <section id="sec-deliverables" class="flex flex-col gap-md">
+              <h3 contenteditable="true" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Role-based deliverables</h3>
+              <div class="grid grid-cols-2 gap-md">
+                <div class="p-lg rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Designer (Priya Nair)</span>
+                  <p contenteditable="true" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                    Product detail information, navigation layout.
+                  </p>
+                </div>
+                <div class="p-lg rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Frontend (Daniel Okoye)</span>
+                  <p contenteditable="true" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                    Product catalog with category filtering, navigation with three categories.
+                  </p>
+                </div>
+                <div class="p-lg rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Backend (Samira Haddad)</span>
+                  <p contenteditable="true" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                    <span class="inline-flex items-center px-xs py-0.5 rounded-sm bg-unclear-bg text-on-unclear-bg border border-unclear/30 font-label text-label-md">To be confirmed</span>, no confirmed requirements yet.
+                  </p>
+                </div>
+                <div class="p-lg rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Other</span>
+                  <p contenteditable="true" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                    <span class="inline-flex items-center px-xs py-0.5 rounded-sm bg-unclear-bg text-on-unclear-bg border border-unclear/30 font-label text-label-md">To be confirmed</span>.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. Constraints and deadlines -->
+            <section id="sec-constraints" class="flex flex-col gap-sm">
+              <h3 contenteditable="true" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Constraints and deadlines</h3>
+              <div class="p-lg rounded-md bg-background/60 border border-outline flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Launch date (client stated &#34;as soon as possible&#34;)</span>
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-sm bg-unclear-bg text-on-unclear-bg border border-unclear/30 font-label text-label-md">To be confirmed</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Product photos, content, and shipping options</span>
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-sm bg-unclear-bg text-on-unclear-bg border border-unclear/30 font-label text-label-md">To be confirmed</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 8. Unresolved decisions -->
+            <section id="sec-unresolved" class="flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <h3 contenteditable="true" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Unresolved decisions</h3>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">5 unclear — not agreed</span>
+                </span>
+              </div>
+              <ul class="flex flex-col gap-sm pl-lg list-disc text-on-surface-secondary">
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Modern, simple interface:</strong> Mentioned in PDF · p.1; what &#34;simple&#34; means in scope is undecided.
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Ready as soon as possible:</strong> Mentioned in PDF · p.1; target launch date and milestone deadlines are undecided.
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Online payment:</strong> Mentioned in Voice note · 0:14; payment provider is undecided.
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Customer accounts and login:</strong> Mentioned in Voice note · 0:14; whether customers need accounts is undecided.
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Product data from SKU spreadsheet:</strong> Client will send the updated SKU spreadsheet (WhatsApp · 10:16); how it is loaded is undecided.
+                </li>
+              </ul>
+            </section>
+
+            <!-- 9. Questions for the client -->
+            <section id="sec-questions" class="flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <h3 contenteditable="true" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Questions for the client</h3>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">7 open</span>
+                </span>
+              </div>
+              <ol class="flex flex-col gap-sm pl-lg list-decimal text-on-surface-secondary">
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Modern, simple interface:</strong> What should &#34;simple&#34; mean for filtering, product cards, and checkout steps?
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Ready as soon as possible:</strong> What is the target launch date or milestone deadline?
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Online payment:</strong> Which payment provider should be integrated at launch?
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Customer accounts and login:</strong> Do customers need accounts and login, or should checkout be guest-only?
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Product data from SKU spreadsheet:</strong> When will the updated SKU spreadsheet be ready, and how should it be loaded?
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Who provides product photos and content:</strong> Will Meridian Home Goods supply final photography and product copy?
+                </li>
+                <li contenteditable="true" data-design-text-token="body-md" class="font-body text-body-md">
+                  <strong class="font-medium text-on-surface">Shipping and delivery options:</strong> Which shipping carriers, regions, or showroom pickup options should be supported?
+                </li>
+              </ol>
+            </section>
+
+          </article>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Glassmorphic Export Dialog -->
+  <div id="export-overlay" class="fixed inset-0 z-40 flex items-start justify-end pt-3xl pr-2xl pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="export-dialog-title">
+    <div class="w-80 mt-2xl pointer-events-auto bg-surface/85 backdrop-blur-md border border-outline rounded-lg p-xl shadow-[0_12px_32px_rgba(41,42,39,0.10)] flex flex-col gap-lg">
+      <div class="flex items-center justify-between pb-sm border-b border-outline">
+        <h2 id="export-dialog-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Export document</h2>
+        <button id="close-export-btn" type="button" aria-label="Close export dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface/80 text-on-surface-secondary border border-outline hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-sm" role="radiogroup" aria-label="Export format">
+        <button type="button" data-export-format="pdf" aria-checked="true" class="export-format-btn w-full text-left p-md rounded-md bg-primary-container/60 border border-primary flex items-center justify-between gap-sm transition-colors duration-state-change">
+          <div class="flex items-center gap-md">
+            <i data-lucide="file-text" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">PDF</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Formatted for client review</span>
+            </div>
+          </div>
+          <i data-lucide="check" class="w-4 h-4 text-primary format-check" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" data-export-format="docx" aria-checked="false" class="export-format-btn w-full text-left p-md rounded-md bg-surface border border-outline hover:bg-surface-secondary flex items-center justify-between gap-sm transition-colors duration-state-change">
+          <div class="flex items-center gap-md">
+            <i data-lucide="file-edit" class="w-4 h-4 text-on-surface-secondary shrink-0" aria-hidden="true"></i>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">DOCX</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Editable Word document</span>
+            </div>
+          </div>
+          <i data-lucide="check" class="w-4 h-4 text-primary format-check hidden" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-end gap-sm pt-sm border-t border-outline">
+        <button id="cancel-export-btn" type="button" class="px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          Cancel
+        </button>
+        <button id="confirm-export-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary border border-primary hover:opacity-90 font-label text-label-lg transition-opacity duration-state-change">
+          <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+          <span id="confirm-export-label">Export PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const overlay = document.getElementById('export-overlay');
+      const openBtn = document.getElementById('open-export-btn');
+      const closeBtn = document.getElementById('close-export-btn');
+      const cancelBtn = document.getElementById('cancel-export-btn');
+      const formatBtns = document.querySelectorAll('.export-format-btn');
+      const confirmLabel = document.getElementById('confirm-export-label');
+
+      if (openBtn && overlay) {
+        openBtn.addEventListener('click', () => overlay.removeAttribute('hidden'));
+      }
+      [closeBtn, cancelBtn].forEach(btn => {
+        if (btn && overlay) {
+          btn.addEventListener('click', () => overlay.setAttribute('hidden', ''));
+        }
+      });
+
+      formatBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fmt = btn.getAttribute('data-export-format');
+          formatBtns.forEach(b => {
+            const isTarget = b === btn;
+            b.setAttribute('aria-checked', String(isTarget));
+            b.classList.toggle('bg-primary-container/60', isTarget);
+            b.classList.toggle('border-primary', isTarget);
+            b.classList.toggle('bg-surface', !isTarget);
+            b.classList.toggle('border-outline', !isTarget);
+            const check = b.querySelector('.format-check');
+            if (check) check.classList.toggle('hidden', !isTarget);
+          });
+          if (confirmLabel) {
+            confirmLabel.textContent = fmt === 'docx' ? 'Export DOCX' : 'Export PDF';
+          }
+        });
+      });
+
+      const confirmExportBtn = document.getElementById('confirm-export-btn');
+      if (confirmExportBtn && overlay) {
+        confirmExportBtn.addEventListener('click', () => {
+          overlay.setAttribute('hidden', '');
+        });
+      }
+
+      const stepRoutes = {
+        'step-sources': '../project-sources/ProjectSources.html',
+        'step-analysis': '../project-analysis/ProjectAnalysis.html',
+        'step-sections': '../project-sections/ProjectSections.html',
+        'step-document': 'ProjectDocument.html'
+      };
+      Object.entries(stepRoutes).forEach(([id, href]) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => { window.location.href = href; });
+      });
+    })();
+  </script>
+
+
+</body></html>

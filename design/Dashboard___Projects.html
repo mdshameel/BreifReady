@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d12cb4e37ac35e04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F6F5F0',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEE7',
+        'on-surface': '#292A27',
+        'on-surface-secondary': '#5E5F57',
+        'secondary-text': '#777870',
+        'outline': '#E8E6DE',
+        'outline-strong': '#C7C7BE',
+        'primary': '#4A6785',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#12324E',
+        'secondary': '#7A9A84',
+        'on-secondary': '#173122',
+        'secondary-container': '#EBF3EE',
+        'on-secondary-container': '#193625',
+        'confirmed': '#7A9A84',
+        'confirmed-bg': '#EBF3EE',
+        'on-confirmed-bg': '#193625',
+        'unclear': '#B7893A',
+        'unclear-bg': '#FDF5E7',
+        'on-unclear-bg': '#432C00',
+        'missing': '#B5654F',
+        'missing-bg': '#FCEEEB',
+        'on-missing-bg': '#581D0D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '240px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Left Sidebar -->
+    <aside class="w-sidebar shrink-0 min-h-screen bg-surface border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-lg">
+        <!-- Brand Wordmark -->
+        <div class="flex items-center gap-sm px-sm pt-xs">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">BriefReady</span>
+        </div>
+
+        <!-- Workspace Switcher -->
+        <div class="relative">
+          <button id="workspace-switcher-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-sm px-md py-sm rounded-md bg-surface-secondary/70 border border-outline text-on-surface hover:bg-surface-secondary transition-colors duration-state-change ease-state-change">
+            <span id="workspace-switcher-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Vance Studio · Company</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <div id="workspace-switcher-menu" role="listbox" aria-label="Switch workspace" hidden class="absolute left-0 right-0 top-full mt-xs z-30 bg-surface/95 backdrop-blur-md border border-outline rounded-md p-xs shadow-[0_8px_24px_rgba(41,42,39,0.10)] flex flex-col gap-xs">
+            <button type="button" role="option" aria-selected="true" data-workspace-option="company" data-workspace-label="Vance Studio · Company" class="workspace-option-btn w-full text-left px-sm py-sm rounded-sm bg-surface-secondary text-on-surface flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Vance Studio (Company)</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-primary shrink-0 workspace-check" aria-hidden="true"></i>
+            </button>
+            <button type="button" role="option" aria-selected="false" data-workspace-option="freelancer" data-workspace-label="Elena Vance · Freelancer" class="workspace-option-btn w-full text-left px-sm py-sm rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface flex items-center justify-between gap-xs transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Elena Vance (Personal, freelancer)</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-primary shrink-0 workspace-check hidden" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-surface-secondary text-on-surface border border-outline transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#team" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Team</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile at Bottom -->
+      <div class="pt-lg border-t border-outline">
+        <div class="flex items-center gap-md px-sm py-xs rounded-md">
+          <div class="w-8 h-8 rounded-full bg-surface-secondary border border-outline flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">EV</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Vance</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Owner · Vance Studio</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-2xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-xl">
+
+        <!-- Header: "Projects", search field, "New Project" primary button -->
+        <header class="flex items-center justify-between gap-xl pb-lg border-b border-outline">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Projects</h1>
+
+          <div class="flex items-center gap-md">
+            <div class="relative w-72">
+              <i data-lucide="search" class="w-4 h-4 text-on-surface-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input type="search" id="project-search" aria-label="Search projects" placeholder="Search projects..." class="w-full pl-9 pr-md py-sm rounded-md bg-surface border border-outline text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button id="open-new-project-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary border border-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">New Project</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Recent Projects List -->
+        <section aria-label="Recent projects" class="flex flex-col gap-md">
+          <div class="flex items-center justify-between px-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-secondary">Recent projects</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">3 active</span>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <!-- Project Row 1 (Highlighted as most recent / continue) -->
+            <a href="../project-sources/ProjectSources.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-surface border border-primary/40 rounded-lg p-xl shadow-[0_1px_2px_rgba(41,42,39,0.04)] hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="grid grid-cols-12 items-center gap-lg">
+                <div class="col-span-5 flex flex-col gap-xs">
+                  <div class="flex items-center gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Meridian Online Store</h3>
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Continue</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Meridian Home Goods</p>
+                </div>
+
+                <div class="col-span-3 flex items-center gap-xs text-on-surface-secondary">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Updated 2 hours ago</span>
+                </div>
+
+                <div class="col-span-3 flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">6 of 10 reviewed</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="10" aria-label="6 of 10 requirements reviewed">
+                    <div class="h-full rounded-full bg-secondary" style="width: 60%"></div>
+                  </div>
+                </div>
+
+                <div class="col-span-1 flex justify-end">
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                </div>
+              </div>
+            </a>
+
+            <!-- Project Row 2 -->
+            <a href="#project-northstar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-surface border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(41,42,39,0.04)] hover:border-outline-strong transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="grid grid-cols-12 items-center gap-lg">
+                <div class="col-span-5 flex flex-col gap-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Northstar Patient Portal</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Northstar Health Clinic</p>
+                </div>
+
+                <div class="col-span-3 flex items-center gap-xs text-on-surface-secondary">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Updated yesterday</span>
+                </div>
+
+                <div class="col-span-3 flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">19 of 22 reviewed</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden" role="progressbar" aria-valuenow="19" aria-valuemin="0" aria-valuemax="22" aria-label="19 of 22 requirements reviewed">
+                    <div class="h-full rounded-full bg-secondary" style="width: 86.4%"></div>
+                  </div>
+                </div>
+
+                <div class="col-span-1 flex justify-end">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+                </div>
+              </div>
+            </a>
+
+            <!-- Project Row 3 -->
+            <a href="#project-alder" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-surface border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(41,42,39,0.04)] hover:border-outline-strong transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="grid grid-cols-12 items-center gap-lg">
+                <div class="col-span-5 flex flex-col gap-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Alder Fleet Dispatch</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Alder Logistics</p>
+                </div>
+
+                <div class="col-span-3 flex items-center gap-xs text-on-surface-secondary">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Updated Dec 8</span>
+                </div>
+
+                <div class="col-span-3 flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">6 of 14 reviewed</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="14" aria-label="6 of 14 requirements reviewed">
+                    <div class="h-full rounded-full bg-secondary" style="width: 42.9%"></div>
+                  </div>
+                </div>
+
+                <div class="col-span-1 flex justify-end">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Glassmorphic "New Project" Dialog -->
+  <div id="new-project-overlay" class="fixed inset-0 z-40 flex items-end justify-end p-2xl pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="new-project-title">
+    <div class="w-full max-w-md pointer-events-auto bg-surface/85 backdrop-blur-md border border-outline rounded-lg p-xl shadow-[0_12px_32px_rgba(41,42,39,0.10)] flex flex-col gap-lg">
+      <!-- Dialog Header -->
+      <div class="flex items-center justify-between pb-md border-b border-outline">
+        <h2 id="new-project-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">New Project</h2>
+        <!-- COMPONENT: button-icon -->
+        <button id="close-new-project-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface/80 text-on-surface-secondary border border-outline hover:bg-surface-secondary hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Dialog Form -->
+      <form class="flex flex-col gap-lg" onsubmit="return false;">
+        <!-- Workspace Context Toggle -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Context</span>
+          <div role="group" aria-label="Workspace context" class="grid grid-cols-2 gap-xs p-xs bg-surface-secondary border border-outline rounded-md">
+            <button type="button" id="ctx-freelancer" aria-pressed="false" class="px-md py-sm rounded-sm text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Freelancer</span>
+            </button>
+            <button type="button" id="ctx-company" aria-pressed="true" class="px-md py-sm rounded-sm bg-surface text-on-surface border border-outline shadow-[0_1px_2px_rgba(41,42,39,0.04)] transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Company</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project Name -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Project name</span>
+          <input type="text" placeholder="e.g. Meridian Online Store" class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <!-- Client Name -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Client name</span>
+          <input type="text" placeholder="e.g. Meridian Home Goods" class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <!-- Optional Description -->
+        <label class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Description</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Optional</span>
+          </div>
+          <textarea rows="2" placeholder="Brief summary of scope or client goals..." class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change resize-none"></textarea>
+        </label>
+
+        <!-- Collapsible Team (optional) Section — Company Context Only -->
+        <details id="team-optional-section" open class="rounded-md bg-background/60 border border-outline p-md">
+          <summary class="flex items-center justify-between cursor-pointer select-none list-none">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Team (optional)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+          </summary>
+
+          <div class="flex flex-col gap-md pt-md mt-sm border-t border-outline">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Requirement collector</span>
+              <select class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="none" selected>None, team members manage their own sections</option>
+                <option value="elena">Elena Vance (Owner)</option>
+                <option value="priya">Priya Nair (Designer)</option>
+                <option value="daniel">Daniel Okoye (Frontend)</option>
+                <option value="samira">Samira Haddad (Backend)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Add members</span>
+              <input type="text" placeholder="Add team members by name or email..." class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+          </div>
+        </details>
+
+        <!-- Dialog Footer -->
+        <div class="flex items-center justify-end gap-sm pt-sm border-t border-outline">
+          <!-- COMPONENT: button-tertiary -->
+          <button id="cancel-new-project-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded-md bg-transparent text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary border border-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create project</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const switcherBtn = document.getElementById('workspace-switcher-btn');
+      const switcherMenu = document.getElementById('workspace-switcher-menu');
+      const switcherLabel = document.getElementById('workspace-switcher-label');
+      const workspaceOptions = document.querySelectorAll('.workspace-option-btn');
+
+      if (switcherBtn && switcherMenu) {
+        switcherBtn.addEventListener('click', () => {
+          const isHidden = switcherMenu.hasAttribute('hidden');
+          switcherMenu.toggleAttribute('hidden', !isHidden);
+          switcherBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const overlay = document.getElementById('new-project-overlay');
+      const openBtn = document.getElementById('open-new-project-btn');
+      const closeBtn = document.getElementById('close-new-project-btn');
+      const cancelBtn = document.getElementById('cancel-new-project-btn');
+      const ctxFreelancer = document.getElementById('ctx-freelancer');
+      const ctxCompany = document.getElementById('ctx-company');
+      const teamSection = document.getElementById('team-optional-section');
+
+      const activeClasses = ['bg-surface', 'text-on-surface', 'border', 'border-outline', 'shadow-[0_1px_2px_rgba(41,42,39,0.04)]'];
+      const inactiveClasses = ['text-on-surface-secondary', 'hover:text-on-surface'];
+
+      function setContext(selected) {
+        const isFreelancer = selected === 'freelancer';
+        ctxFreelancer.setAttribute('aria-pressed', String(isFreelancer));
+        ctxCompany.setAttribute('aria-pressed', String(!isFreelancer));
+        activeClasses.forEach(c => {
+          ctxFreelancer.classList.toggle(c, isFreelancer);
+          ctxCompany.classList.toggle(c, !isFreelancer);
+        });
+        inactiveClasses.forEach(c => {
+          ctxFreelancer.classList.toggle(c, !isFreelancer);
+          ctxCompany.classList.toggle(c, isFreelancer);
+        });
+        if (teamSection) {
+          teamSection.toggleAttribute('hidden', isFreelancer);
+        }
+      }
+
+      workspaceOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          const mode = opt.getAttribute('data-workspace-option');
+          const label = opt.getAttribute('data-workspace-label');
+          if (switcherLabel && label) switcherLabel.textContent = label;
+          workspaceOptions.forEach(o => {
+            const isTarget = o === opt;
+            o.setAttribute('aria-selected', String(isTarget));
+            o.classList.toggle('bg-surface-secondary', isTarget);
+            o.classList.toggle('text-on-surface', isTarget);
+            o.classList.toggle('text-on-surface-secondary', !isTarget);
+            const chk = o.querySelector('.workspace-check');
+            if (chk) chk.classList.toggle('hidden', !isTarget);
+          });
+          if (switcherMenu && switcherBtn) {
+            switcherMenu.setAttribute('hidden', '');
+            switcherBtn.setAttribute('aria-expanded', 'false');
+          }
+          if (mode === 'freelancer' || mode === 'company') {
+            setContext(mode);
+          }
+        });
+      });
+
+      if (openBtn && overlay) {
+        openBtn.addEventListener('click', () => overlay.removeAttribute('hidden'));
+      }
+      [closeBtn, cancelBtn].forEach(btn => {
+        if (btn && overlay) {
+          btn.addEventListener('click', () => overlay.setAttribute('hidden', ''));
+        }
+      });
+      if (ctxFreelancer && ctxCompany) {
+        ctxFreelancer.addEventListener('click', () => setContext('freelancer'));
+        ctxCompany.addEventListener('click', () => setContext('company'));
+      }
+
+      const newProjectForm = overlay ? overlay.querySelector('form') : null;
+      if (newProjectForm) {
+        newProjectForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          window.location.href = '../project-sources/ProjectSources.html';
+        });
+      }
+
+      const searchInput = document.getElementById('project-search');
+      const projectCards = document.querySelectorAll('section[aria-label="Recent projects"] a');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          projectCards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            card.toggleAttribute('hidden', q !== '' && !text.includes(q));
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

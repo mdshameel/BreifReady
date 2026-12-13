@@ -1,0 +1,739 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sections (Checklist) — Meridian Online Store — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d12cb4e37ac35e04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F6F5F0',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEE7',
+        'on-surface': '#292A27',
+        'on-surface-secondary': '#5E5F57',
+        'secondary-text': '#777870',
+        'outline': '#E8E6DE',
+        'outline-strong': '#C7C7BE',
+        'primary': '#4A6785',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#12324E',
+        'secondary': '#7A9A84',
+        'on-secondary': '#173122',
+        'secondary-container': '#EBF3EE',
+        'on-secondary-container': '#193625',
+        'confirmed': '#7A9A84',
+        'confirmed-bg': '#EBF3EE',
+        'on-confirmed-bg': '#193625',
+        'unclear': '#B7893A',
+        'unclear-bg': '#FDF5E7',
+        'on-unclear-bg': '#432C00',
+        'missing': '#B5654F',
+        'missing-bg': '#FCEEEB',
+        'on-missing-bg': '#581D0D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '240px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Left Sidebar (verbatim shell) -->
+    <aside class="w-sidebar shrink-0 min-h-screen bg-surface border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-sm px-sm pt-xs">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">BriefReady</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-surface-secondary text-on-surface border border-outline transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../team/Team.html" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Team</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-outline">
+        <div class="flex items-center gap-md px-sm py-xs rounded-md">
+          <div class="w-8 h-8 rounded-full bg-surface-secondary border border-outline flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">EV</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Vance</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Owner · Vance Studio</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Project Workspace -->
+    <main class="flex-1 min-w-0 p-2xl">
+      <div class="max-w-6xl mx-auto flex flex-col gap-xl">
+
+        <!-- Project Header + Board/Checklist Toggle + Top Step Bar -->
+        <header class="flex items-center justify-between gap-lg pb-lg border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change w-fit">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Projects</span>
+            </a>
+            <div class="flex items-center gap-md">
+              <div class="flex items-baseline gap-md">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Meridian Online Store</h1>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Meridian Home Goods</span>
+              </div>
+
+              <!-- Segmented Toggle: Board | Checklist (Checklist selected) -->
+              <div role="tablist" aria-label="Sections view mode" class="inline-flex items-center gap-xs p-xs bg-surface-secondary border border-outline rounded-md">
+                <button type="button" role="tab" id="view-board-btn" aria-selected="false" class="inline-flex items-center gap-xs px-md py-xs rounded-sm text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change">
+                  <i data-lucide="layout-grid" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Board</span>
+                </button>
+                <button type="button" role="tab" id="view-checklist-btn" aria-selected="true" class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-surface text-on-surface border border-outline shadow-[0_1px_2px_rgba(41,42,39,0.04)]">
+                  <i data-lucide="list-checks" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Checklist</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Step Bar: Sources, Analysis, Sections (active), Document -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Project workflow steps" class="inline-flex items-center gap-xs p-xs bg-surface-secondary border border-outline rounded-lg">
+              <button role="tab" id="step-sources" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-md py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <i data-lucide="folder-open" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Sources</span>
+              </button>
+              <button role="tab" id="step-analysis" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-md py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <i data-lucide="scan-search" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Analysis</span>
+              </button>
+              <button role="tab" id="step-sections" aria-selected="true" tabindex="0" class="inline-flex items-center gap-sm px-md py-sm rounded-md bg-surface text-on-surface border border-outline shadow-[0_1px_2px_rgba(41,42,39,0.04)]">
+                <i data-lucide="layers" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Sections</span>
+              </button>
+              <button role="tab" id="step-document" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-md py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Document</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Filter Chips + Generate Document Action -->
+        <div class="flex items-center justify-between gap-lg bg-surface border border-outline rounded-lg px-xl py-md shadow-[0_1px_2px_rgba(41,42,39,0.04)]">
+          <div class="flex items-center gap-sm" role="group" aria-label="Filter requirements">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container border border-primary/30 font-label text-label-md tabular-nums transition-colors duration-state-change">
+              All 10
+            </button>
+            <button type="button" data-filter="attention" aria-pressed="false" class="filter-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline hover:text-on-surface font-label text-label-md tabular-nums transition-colors duration-state-change">
+              Needs attention 7
+            </button>
+            <button type="button" data-filter="unreviewed" aria-pressed="false" class="filter-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline hover:text-on-surface font-label text-label-md tabular-nums transition-colors duration-state-change">
+              Unreviewed 4
+            </button>
+            <button type="button" data-filter="completed" aria-pressed="false" class="filter-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline hover:text-on-surface font-label text-label-md tabular-nums transition-colors duration-state-change">
+              Completed 0
+            </button>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="generate-doc-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary border border-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Generate document</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Two-Column Workspace: Grouped Checklist (8 cols) + Unresolved Questions (4 cols) -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+
+          <!-- LEFT: Grouped Checklist Table (8 cols) -->
+          <div class="col-span-8 flex flex-col gap-lg">
+
+            <!-- Section 1: Designer (2 -> items 4, 2) -->
+            <section aria-label="Designer checklist" class="bg-surface border border-outline rounded-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] overflow-hidden">
+              <header class="px-lg py-md bg-surface-secondary/50 border-b border-outline flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Designer</h2>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Priya Nair</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">2 items</span>
+              </header>
+
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-background/50">
+                    <th scope="col" class="pl-lg pr-sm py-sm font-label text-label-sm text-on-surface-secondary w-20">Reviewed</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-on-surface-secondary">Requirement</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-on-surface-secondary w-28">Source</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-on-surface-secondary w-24 text-center">Completed</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-on-surface-secondary w-28">Client confirmed</th>
+                    <th scope="col" class="pl-sm pr-lg py-sm font-label text-label-sm text-on-surface-secondary w-12 text-right">Edit</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <!-- #4 Modern, simple interface -->
+                  <tr class="req-row" data-category="unclear" data-reviewed="true" data-completed="false">
+                    <td class="pl-lg pr-sm py-md align-middle">
+                      <input type="checkbox" checked aria-label="Reviewed Modern, simple interface" class="reviewed-checkbox w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Modern, simple interface</span>
+                        <span class="inline-flex w-fit items-center gap-xs px-sm py-0.5 rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Unclear</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-sm">PDF · p.1</span>
+                    </td>
+                    <td class="px-sm py-md align-middle text-center">
+                      <input type="checkbox" title="Work completed, not extracted" aria-label="Completed Modern, simple interface" class="completed-checkbox w-4 h-4 rounded-sm border-outline-strong text-secondary focus:ring-secondary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline font-label text-label-sm">Not sent</span>
+                    </td>
+                    <td class="pl-sm pr-lg py-md align-middle text-right">
+                      <button type="button" aria-label="Edit Modern, simple interface" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- #2 Product detail information -->
+                  <tr class="req-row" data-category="confirmed" data-reviewed="true" data-completed="false">
+                    <td class="pl-lg pr-sm py-md align-middle">
+                      <input type="checkbox" checked aria-label="Reviewed Product detail information" class="reviewed-checkbox w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Product detail information: dimensions, care instructions, showroom availability</span>
+                        <span class="inline-flex w-fit items-center gap-xs px-sm py-0.5 rounded-full bg-confirmed-bg text-on-confirmed-bg border border-confirmed/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-confirmed" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-sm">PDF · p.1</span>
+                    </td>
+                    <td class="px-sm py-md align-middle text-center">
+                      <input type="checkbox" title="Work completed, not extracted" aria-label="Completed Product detail information" class="completed-checkbox w-4 h-4 rounded-sm border-outline-strong text-secondary focus:ring-secondary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline font-label text-label-sm">Not sent</span>
+                    </td>
+                    <td class="pl-sm pr-lg py-md align-middle text-right">
+                      <button type="button" aria-label="Edit Product detail information" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- Section 2: Frontend (2 -> items 1, 3) -->
+            <section aria-label="Frontend checklist" class="bg-surface border border-outline rounded-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] overflow-hidden">
+              <header class="px-lg py-md bg-surface-secondary/50 border-b border-outline flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Frontend</h2>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Daniel Okoye</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">2 items</span>
+              </header>
+
+              <table class="w-full text-left border-collapse">
+                <tbody class="divide-y divide-outline">
+                  <!-- #1 Product catalog with categories -->
+                  <tr class="req-row" data-category="confirmed" data-reviewed="true" data-completed="false">
+                    <td class="pl-lg pr-sm py-md align-middle w-20">
+                      <input type="checkbox" checked aria-label="Reviewed Product catalog with categories" class="reviewed-checkbox w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Product catalog with categories</span>
+                        <span class="inline-flex w-fit items-center gap-xs px-sm py-0.5 rounded-full bg-confirmed-bg text-on-confirmed-bg border border-confirmed/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-confirmed" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-sm">WhatsApp · 10:14</span>
+                    </td>
+                    <td class="px-sm py-md align-middle w-24 text-center">
+                      <input type="checkbox" title="Work completed, not extracted" aria-label="Completed Product catalog with categories" class="completed-checkbox w-4 h-4 rounded-sm border-outline-strong text-secondary focus:ring-secondary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline font-label text-label-sm">Not sent</span>
+                    </td>
+                    <td class="pl-sm pr-lg py-md align-middle w-12 text-right">
+                      <button type="button" aria-label="Edit Product catalog with categories" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- #3 Navigation with three main categories up front -->
+                  <tr class="req-row" data-category="confirmed" data-reviewed="true" data-completed="false">
+                    <td class="pl-lg pr-sm py-md align-middle w-20">
+                      <input type="checkbox" checked aria-label="Reviewed Navigation with three main categories up front" class="reviewed-checkbox w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Navigation with three main categories up front</span>
+                        <span class="inline-flex w-fit items-center gap-xs px-sm py-0.5 rounded-full bg-confirmed-bg text-on-confirmed-bg border border-confirmed/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-confirmed" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-sm">Voice · 0:00</span>
+                    </td>
+                    <td class="px-sm py-md align-middle w-24 text-center">
+                      <input type="checkbox" title="Work completed, not extracted" aria-label="Completed Navigation with three main categories up front" class="completed-checkbox w-4 h-4 rounded-sm border-outline-strong text-secondary focus:ring-secondary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline font-label text-label-sm">Not sent</span>
+                    </td>
+                    <td class="pl-sm pr-lg py-md align-middle w-12 text-right">
+                      <button type="button" aria-label="Edit Navigation with three main categories" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- Section 3: Backend (1 -> item 6) -->
+            <section aria-label="Backend checklist" class="bg-surface border border-outline rounded-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] overflow-hidden">
+              <header class="px-lg py-md bg-surface-secondary/50 border-b border-outline flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Backend</h2>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Samira Haddad</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">1 item</span>
+              </header>
+
+              <table class="w-full text-left border-collapse">
+                <tbody class="divide-y divide-outline">
+                  <!-- #6 Online payment -->
+                  <tr class="req-row" data-category="unclear" data-reviewed="true" data-completed="false">
+                    <td class="pl-lg pr-sm py-md align-middle w-20">
+                      <input type="checkbox" checked aria-label="Reviewed Online payment" class="reviewed-checkbox w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Online payment</span>
+                        <span class="inline-flex w-fit items-center gap-xs px-sm py-0.5 rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Unclear</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-sm">Voice · 0:14</span>
+                    </td>
+                    <td class="px-sm py-md align-middle w-24 text-center">
+                      <input type="checkbox" title="Work completed, not extracted" aria-label="Completed Online payment" class="completed-checkbox w-4 h-4 rounded-sm border-outline-strong text-secondary focus:ring-secondary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline font-label text-label-sm">Not sent</span>
+                    </td>
+                    <td class="pl-sm pr-lg py-md align-middle w-12 text-right">
+                      <button type="button" aria-label="Edit Online payment" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- Section 4: Other (1 -> item 5) -->
+            <section aria-label="Other checklist" class="bg-surface border border-outline rounded-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] overflow-hidden">
+              <header class="px-lg py-md bg-surface-secondary/50 border-b border-outline flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Other</h2>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">1 item</span>
+              </header>
+
+              <table class="w-full text-left border-collapse">
+                <tbody class="divide-y divide-outline">
+                  <!-- #5 Ready as soon as possible -->
+                  <tr class="req-row" data-category="unclear" data-reviewed="true" data-completed="false">
+                    <td class="pl-lg pr-sm py-md align-middle w-20">
+                      <input type="checkbox" checked aria-label="Reviewed Ready as soon as possible" class="reviewed-checkbox w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ready as soon as possible</span>
+                        <span class="inline-flex w-fit items-center gap-xs px-sm py-0.5 rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Unclear</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-sm">PDF · p.1</span>
+                    </td>
+                    <td class="px-sm py-md align-middle w-24 text-center">
+                      <input type="checkbox" title="Work completed, not extracted" aria-label="Completed Ready as soon as possible" class="completed-checkbox w-4 h-4 rounded-sm border-outline-strong text-secondary focus:ring-secondary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline font-label text-label-sm">Not sent</span>
+                    </td>
+                    <td class="pl-sm pr-lg py-md align-middle w-12 text-right">
+                      <button type="button" aria-label="Edit Ready as soon as possible" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- Section 5: Unassigned (4 -> items 7, 8, 9, 10) -->
+            <section aria-label="Unassigned checklist" class="bg-surface border border-dashed border-outline-strong rounded-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] overflow-hidden">
+              <header class="px-lg py-md bg-background/70 border-b border-outline flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Unassigned</h2>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Role uncertain</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">4 items</span>
+              </header>
+
+              <table class="w-full text-left border-collapse">
+                <tbody class="divide-y divide-outline">
+                  <!-- #7 Customer accounts and login -->
+                  <tr class="req-row" data-category="unclear" data-reviewed="false" data-completed="false">
+                    <td class="pl-lg pr-sm py-md align-middle w-20">
+                      <input type="checkbox" aria-label="Reviewed Customer accounts and login" class="reviewed-checkbox w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Customer accounts and login</span>
+                        <span class="inline-flex w-fit items-center gap-xs px-sm py-0.5 rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Unclear</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-sm">Voice · 0:14</span>
+                    </td>
+                    <td class="px-sm py-md align-middle w-24 text-center">
+                      <input type="checkbox" disabled title="Work completed, not extracted" aria-label="Completed Customer accounts and login" class="completed-checkbox w-4 h-4 rounded-sm border-outline text-secondary opacity-45 cursor-not-allowed">
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline font-label text-label-sm">Not sent</span>
+                    </td>
+                    <td class="pl-sm pr-lg py-md align-middle w-12 text-right">
+                      <button type="button" aria-label="Edit Customer accounts and login" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- #8 Product data from SKU spreadsheet -->
+                  <tr class="req-row" data-category="unclear" data-reviewed="false" data-completed="false">
+                    <td class="pl-lg pr-sm py-md align-middle w-20">
+                      <input type="checkbox" aria-label="Reviewed Product data from SKU spreadsheet" class="reviewed-checkbox w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Product data from SKU spreadsheet</span>
+                        <span class="inline-flex w-fit items-center gap-xs px-sm py-0.5 rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Unclear</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-sm">WhatsApp · 10:16</span>
+                    </td>
+                    <td class="px-sm py-md align-middle w-24 text-center">
+                      <input type="checkbox" disabled title="Work completed, not extracted" aria-label="Completed Product data from SKU spreadsheet" class="completed-checkbox w-4 h-4 rounded-sm border-outline text-secondary opacity-45 cursor-not-allowed">
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline font-label text-label-sm">Not sent</span>
+                    </td>
+                    <td class="pl-sm pr-lg py-md align-middle w-12 text-right">
+                      <button type="button" aria-label="Edit Product data from SKU spreadsheet" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- #9 Who provides product photos and content -->
+                  <tr class="req-row" data-category="missing" data-reviewed="false" data-completed="false">
+                    <td class="pl-lg pr-sm py-md align-middle w-20">
+                      <input type="checkbox" aria-label="Reviewed Who provides product photos and content" class="reviewed-checkbox w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Who provides product photos and content</span>
+                        <span class="inline-flex w-fit items-center gap-xs px-sm py-0.5 rounded-full bg-missing-bg text-on-missing-bg border border-missing/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-missing" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Missing</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center px-sm py-xs rounded-md bg-missing-bg/50 border border-missing/20 text-on-missing-bg font-label text-label-sm">Needs input</span>
+                    </td>
+                    <td class="px-sm py-md align-middle w-24 text-center">
+                      <input type="checkbox" disabled title="Work completed, not extracted" aria-label="Completed Who provides product photos and content" class="completed-checkbox w-4 h-4 rounded-sm border-outline text-secondary opacity-45 cursor-not-allowed">
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline font-label text-label-sm">Not sent</span>
+                    </td>
+                    <td class="pl-sm pr-lg py-md align-middle w-12 text-right">
+                      <button type="button" aria-label="Edit Who provides product photos and content" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- #10 Shipping and delivery options -->
+                  <tr class="req-row" data-category="missing" data-reviewed="false" data-completed="false">
+                    <td class="pl-lg pr-sm py-md align-middle w-20">
+                      <input type="checkbox" aria-label="Reviewed Shipping and delivery options" class="reviewed-checkbox w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    </td>
+                    <td class="px-sm py-md align-middle">
+                      <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Shipping and delivery options</span>
+                        <span class="inline-flex w-fit items-center gap-xs px-sm py-0.5 rounded-full bg-missing-bg text-on-missing-bg border border-missing/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-missing" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Missing</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center px-sm py-xs rounded-md bg-missing-bg/50 border border-missing/20 text-on-missing-bg font-label text-label-sm">Needs input</span>
+                    </td>
+                    <td class="px-sm py-md align-middle w-24 text-center">
+                      <input type="checkbox" disabled title="Work completed, not extracted" aria-label="Completed Shipping and delivery options" class="completed-checkbox w-4 h-4 rounded-sm border-outline text-secondary opacity-45 cursor-not-allowed">
+                    </td>
+                    <td class="px-sm py-md align-middle w-28">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline font-label text-label-sm">Not sent</span>
+                    </td>
+                    <td class="pl-sm pr-lg py-md align-middle w-12 text-right">
+                      <button type="button" aria-label="Edit Shipping and delivery options" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+          </div>
+
+          <!-- RIGHT: Unresolved Questions Panel (4 cols) -->
+          <aside aria-label="Unresolved questions" class="col-span-4 bg-surface border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+            <div class="flex items-center justify-between pb-md border-b border-outline">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Unresolved questions</h2>
+              <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30 font-label text-label-md tabular-nums">7 open</span>
+            </div>
+
+            <ol class="flex flex-col gap-md">
+              <li class="p-md rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">1. Modern, simple interface</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">What does &#34;simple&#34; mean for filtering, product cards, and checkout?</p>
+              </li>
+              <li class="p-md rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">2. Ready as soon as possible</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">What is the target launch date or milestone deadline?</p>
+              </li>
+              <li class="p-md rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">3. Online payment</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Which payment provider should be integrated at launch?</p>
+              </li>
+              <li class="p-md rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">4. Customer accounts and login</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Do customers need accounts, or guest checkout only?</p>
+              </li>
+              <li class="p-md rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">5. Product data from SKU spreadsheet</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">When will the SKU spreadsheet be ready, and how is it loaded?</p>
+              </li>
+              <li class="p-md rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">6. Who provides product photos and content</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Will Meridian Home Goods supply final photos and copy?</p>
+              </li>
+              <li class="p-md rounded-md bg-background/60 border border-outline flex flex-col gap-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">7. Shipping and delivery options</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Which shipping carriers, regions, or showroom pickup options apply?</p>
+              </li>
+            </ol>
+          </aside>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const viewBoardBtn = document.getElementById('view-board-btn');
+      if (viewBoardBtn) {
+        viewBoardBtn.addEventListener('click', () => {
+          window.location.href = '../project-sections/ProjectSections.html';
+        });
+      }
+
+      const stepRoutes = {
+        'step-sources': '../project-sources/ProjectSources.html',
+        'step-analysis': '../project-analysis/ProjectAnalysis.html',
+        'step-sections': 'ProjectSectionsChecklist.html',
+        'step-document': '../project-document/ProjectDocument.html'
+      };
+      Object.entries(stepRoutes).forEach(([id, href]) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => { window.location.href = href; });
+      });
+
+      const generateDocBtn = document.getElementById('generate-doc-btn');
+      if (generateDocBtn) {
+        generateDocBtn.addEventListener('click', () => {
+          window.location.href = '../project-document/ProjectDocument.html';
+        });
+      }
+
+      // Link Reviewed -> Completed enablement
+      document.querySelectorAll('.req-row').forEach(row => {
+        const rev = row.querySelector('.reviewed-checkbox');
+        const comp = row.querySelector('.completed-checkbox');
+        if (!rev || !comp) return;
+        rev.addEventListener('change', () => {
+          row.setAttribute('data-reviewed', String(rev.checked));
+          comp.disabled = !rev.checked;
+          comp.classList.toggle('opacity-45', !rev.checked);
+          comp.classList.toggle('cursor-not-allowed', !rev.checked);
+          if (!rev.checked) {
+            comp.checked = false;
+            row.setAttribute('data-completed', 'false');
+          }
+        });
+        comp.addEventListener('change', () => {
+          row.setAttribute('data-completed', String(comp.checked));
+        });
+      });
+
+      // Filter chips
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const rows = document.querySelectorAll('.req-row');
+      const activeChip = ['bg-primary-container', 'text-on-primary-container', 'border-primary/30'];
+      const inactiveChip = ['bg-surface-secondary', 'text-on-surface-secondary', 'border-outline'];
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const mode = chip.getAttribute('data-filter');
+          filterChips.forEach(c => {
+            const isTarget = c === chip;
+            c.setAttribute('aria-pressed', String(isTarget));
+            activeChip.forEach(cls => c.classList.toggle(cls, isTarget));
+            inactiveChip.forEach(cls => c.classList.toggle(cls, !isTarget));
+          });
+          rows.forEach(row => {
+            const cat = row.getAttribute('data-category');
+            const rev = row.getAttribute('data-reviewed') === 'true';
+            const comp = row.getAttribute('data-completed') === 'true';
+            let show = true;
+            if (mode === 'attention') show = cat === 'unclear' || cat === 'missing';
+            else if (mode === 'unreviewed') show = !rev;
+            else if (mode === 'completed') show = comp;
+            row.toggleAttribute('hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors (Exact Stitch Design Tokens) */
+  --color-background: #F6F5F0;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F0EEE7;
+  --color-on-surface: #292A27;
+  --color-on-surface-secondary: #5E5F57;
+  --color-secondary-text: #777870;
+  --color-outline: #E8E6DE;
+  --color-outline-strong: #C7C7BE;
+  --color-primary: #4A6785;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E9F1FF;
+  --color-on-primary-container: #12324E;
+  --color-secondary: #7A9A84;
+  --color-on-secondary: #173122;
+  --color-secondary-container: #EBF3EE;
+  --color-on-secondary-container: #193625;
+  --color-confirmed: #7A9A84;
+  --color-confirmed-bg: #EBF3EE;
+  --color-on-confirmed-bg: #193625;
+  --color-unclear: #B7893A;
+  --color-unclear-bg: #FDF5E7;
+  --color-on-unclear-bg: #432C00;
+  --color-missing: #B5654F;
+  --color-missing-bg: #FCEEEB;
+  --color-on-missing-bg: #581D0D;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-bg: #FFEDEA;
+  --color-on-error-bg: #410002;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Typography — Inter exclusively */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-headline: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-title: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Motion */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@utility text-headline-lg {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+@utility text-headline-md {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+@utility text-title-lg {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+@utility text-title-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.005em;
+  font-weight: 600;
+}
+
+@utility text-body-md {
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0em;
+  font-weight: 400;
+}
+
+@utility text-body-sm {
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0em;
+  font-weight: 400;
+}
+
+@utility text-label-lg {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0em;
+  font-weight: 500;
+}
+
+@utility text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0em;
+  font-weight: 500;
+}
+
+@utility text-label-sm {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0em;
+  font-weight: 500;
+}
+
+/* Glassmorphism ONLY on dialogs and overlays */
+.glass-backdrop {
+  background-color: rgba(41, 42, 39, 0.24);
+  backdrop-filter: blur(4px);
+}
+
+.glass-dialog {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 16mm 18mm;
+  }
+
+  html,
+  body,
+  #root {
+    background: #FFFFFF !important;
+    height: auto !important;
+    overflow: visible !important;
+    color: #292A27 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  aside,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Unlock nested scroll containers so multi-page PDF renders completely */
+  .print-unconstrained {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .print-paper {
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-paper h1,
+  .print-paper h2,
+  .print-paper h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}

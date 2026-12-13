@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team — Vance Studio — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d12cb4e37ac35e04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F6F5F0',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEE7',
+        'on-surface': '#292A27',
+        'on-surface-secondary': '#5E5F57',
+        'secondary-text': '#777870',
+        'outline': '#E8E6DE',
+        'outline-strong': '#C7C7BE',
+        'primary': '#4A6785',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#12324E',
+        'secondary': '#7A9A84',
+        'on-secondary': '#173122',
+        'secondary-container': '#EBF3EE',
+        'on-secondary-container': '#193625',
+        'confirmed': '#7A9A84',
+        'confirmed-bg': '#EBF3EE',
+        'on-confirmed-bg': '#193625',
+        'unclear': '#B7893A',
+        'unclear-bg': '#FDF5E7',
+        'on-unclear-bg': '#432C00',
+        'missing': '#B5654F',
+        'missing-bg': '#FCEEEB',
+        'on-missing-bg': '#581D0D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '240px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Left Sidebar (verbatim shell from Dashboard) -->
+    <aside class="w-sidebar shrink-0 min-h-screen bg-surface border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-lg">
+        <!-- Brand Wordmark -->
+        <div class="flex items-center gap-sm px-sm pt-xs">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">BriefReady</span>
+        </div>
+
+        <!-- Workspace Switcher -->
+        <div class="relative">
+          <button id="workspace-switcher-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-sm px-md py-sm rounded-md bg-surface-secondary/70 border border-outline text-on-surface hover:bg-surface-secondary transition-colors duration-state-change ease-state-change">
+            <span id="workspace-switcher-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Vance Studio · Company</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <div id="workspace-switcher-menu" role="listbox" aria-label="Switch workspace" hidden class="absolute left-0 right-0 top-full mt-xs z-30 bg-surface/95 backdrop-blur-md border border-outline rounded-md p-xs shadow-[0_8px_24px_rgba(41,42,39,0.10)] flex flex-col gap-xs">
+            <button type="button" role="option" aria-selected="true" data-workspace-option="company" data-workspace-label="Vance Studio · Company" class="workspace-option-btn w-full text-left px-sm py-sm rounded-sm bg-surface-secondary text-on-surface flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Vance Studio (Company)</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-primary shrink-0 workspace-check" aria-hidden="true"></i>
+            </button>
+            <button type="button" role="option" aria-selected="false" data-workspace-option="freelancer" data-workspace-label="Elena Vance · Freelancer" class="workspace-option-btn w-full text-left px-sm py-sm rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface flex items-center justify-between gap-xs transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Elena Vance (Personal, freelancer)</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-primary shrink-0 workspace-check hidden" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="Team.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-surface-secondary text-on-surface border border-outline transition-colors duration-state-change ease-state-change">
+            <i data-lucide="users" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Team</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile at Bottom -->
+      <div class="pt-lg border-t border-outline">
+        <div class="flex items-center gap-md px-sm py-xs rounded-md">
+          <div class="w-8 h-8 rounded-full bg-surface-secondary border border-outline flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">EV</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Vance</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Owner · Vance Studio</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-2xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-xl">
+
+        <!-- Header: "Team" + "Invite member" primary button -->
+        <header class="flex items-center justify-between gap-xl pb-lg border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Team</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Manage Vance Studio members, project roles, and optional requirement collector permissions.</p>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-invite-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary border border-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change shrink-0">
+            <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Invite member</span>
+          </button>
+        </header>
+
+        <!-- Members Table -->
+        <section aria-label="Workspace members" class="bg-surface border border-outline rounded-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] overflow-hidden">
+          <div class="px-xl py-md border-b border-outline flex items-center justify-between bg-surface">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Members</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary tabular-nums">5 members · 4 active, 1 invited</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-secondary/50">
+                  <th scope="col" class="px-xl py-md font-label text-label-md text-on-surface-secondary">Name</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-on-surface-secondary">Role</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-on-surface-secondary">Requirement collector</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-on-surface-secondary">Projects</th>
+                  <th scope="col" class="px-xl py-md font-label text-label-md text-on-surface-secondary text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <!-- Row 1: Elena Vance -->
+                <tr class="hover:bg-background/40 transition-colors duration-state-change">
+                  <td class="px-xl py-lg">
+                    <div class="flex items-center gap-md">
+                      <div class="w-8 h-8 rounded-full bg-surface-secondary border border-outline flex items-center justify-center shrink-0">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">EV</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Elena Vance</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">elena@vancestudio.example</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Owner</span>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Toggle requirement collector for Elena Vance" class="collector-toggle relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                      <span class="toggle-knob inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-surface shadow-sm transition-transform duration-state-change"></span>
+                    </button>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary tabular-nums">3 projects</span>
+                  </td>
+                  <td class="px-xl py-lg text-right">
+                    <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface border border-outline">
+                      <i data-lucide="check" class="w-3.5 h-3.5 text-on-surface-secondary" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Active</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Priya Nair -->
+                <tr class="hover:bg-background/40 transition-colors duration-state-change">
+                  <td class="px-xl py-lg">
+                    <div class="flex items-center gap-md">
+                      <div class="w-8 h-8 rounded-full bg-primary-container border border-primary/25 flex items-center justify-center shrink-0">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-primary">PN</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Priya Nair</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">priya@vancestudio.example</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Designer</span>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Toggle requirement collector for Priya Nair" class="collector-toggle relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-outline-strong/60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                      <span class="toggle-knob inline-block h-3.5 w-3.5 translate-x-1 rounded-full bg-surface shadow-sm transition-transform duration-state-change"></span>
+                    </button>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary tabular-nums">2 projects</span>
+                  </td>
+                  <td class="px-xl py-lg text-right">
+                    <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface border border-outline">
+                      <i data-lucide="check" class="w-3.5 h-3.5 text-on-surface-secondary" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Active</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Daniel Okoye -->
+                <tr class="hover:bg-background/40 transition-colors duration-state-change">
+                  <td class="px-xl py-lg">
+                    <div class="flex items-center gap-md">
+                      <div class="w-8 h-8 rounded-full bg-primary-container border border-primary/25 flex items-center justify-center shrink-0">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-primary">DO</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Daniel Okoye</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">daniel@vancestudio.example</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Frontend developer</span>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Toggle requirement collector for Daniel Okoye" class="collector-toggle relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-outline-strong/60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                      <span class="toggle-knob inline-block h-3.5 w-3.5 translate-x-1 rounded-full bg-surface shadow-sm transition-transform duration-state-change"></span>
+                    </button>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary tabular-nums">3 projects</span>
+                  </td>
+                  <td class="px-xl py-lg text-right">
+                    <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface border border-outline">
+                      <i data-lucide="check" class="w-3.5 h-3.5 text-on-surface-secondary" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Active</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Samira Haddad -->
+                <tr class="hover:bg-background/40 transition-colors duration-state-change">
+                  <td class="px-xl py-lg">
+                    <div class="flex items-center gap-md">
+                      <div class="w-8 h-8 rounded-full bg-primary-container border border-primary/25 flex items-center justify-center shrink-0">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-primary">SH</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Samira Haddad</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">samira@vancestudio.example</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Backend developer</span>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Toggle requirement collector for Samira Haddad" class="collector-toggle relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-outline-strong/60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                      <span class="toggle-knob inline-block h-3.5 w-3.5 translate-x-1 rounded-full bg-surface shadow-sm transition-transform duration-state-change"></span>
+                    </button>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary tabular-nums">2 projects</span>
+                  </td>
+                  <td class="px-xl py-lg text-right">
+                    <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface border border-outline">
+                      <i data-lucide="check" class="w-3.5 h-3.5 text-on-surface-secondary" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Active</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Tomas Reyes (Invited) -->
+                <tr class="hover:bg-background/40 transition-colors duration-state-change">
+                  <td class="px-xl py-lg">
+                    <div class="flex items-center gap-md">
+                      <div class="w-8 h-8 rounded-full bg-surface-secondary border border-dashed border-outline-strong flex items-center justify-center shrink-0">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">TR</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tomas Reyes</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">tomas@vancestudio.example</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Project manager</span>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Toggle requirement collector for Tomas Reyes" class="collector-toggle relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-outline-strong/60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                      <span class="toggle-knob inline-block h-3.5 w-3.5 translate-x-1 rounded-full bg-surface shadow-sm transition-transform duration-state-change"></span>
+                    </button>
+                  </td>
+                  <td class="px-lg py-lg">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary tabular-nums">1 project</span>
+                  </td>
+                  <td class="px-xl py-lg text-right">
+                    <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-primary border border-primary/25">
+                      <i data-lucide="mail" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Invited</span>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Roles Card -->
+        <section aria-label="Workspace roles" class="bg-surface border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-lg">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Roles</h2>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-secondary transition-colors duration-state-change">
+              <i data-lucide="plus" class="w-3.5 h-3.5 text-on-surface-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add custom role</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-surface-secondary border border-outline text-on-surface font-label text-label-md">Designer</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-surface-secondary border border-outline text-on-surface font-label text-label-md">UI/UX designer</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-surface-secondary border border-outline text-on-surface font-label text-label-md">Frontend developer</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-surface-secondary border border-outline text-on-surface font-label text-label-md">Backend developer</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-surface-secondary border border-outline text-on-surface font-label text-label-md">Full-stack developer</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-surface-secondary border border-outline text-on-surface font-label text-label-md">Project manager</span>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+            The requirement collector role is optional; team members can review and manage their own sections directly.
+          </p>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Glassmorphic Invite Dialog -->
+  <div id="invite-overlay" class="fixed inset-0 z-40 flex items-end justify-end p-2xl pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="invite-dialog-title">
+    <div class="w-full max-w-md pointer-events-auto bg-surface/85 backdrop-blur-md border border-outline rounded-lg p-xl shadow-[0_12px_32px_rgba(41,42,39,0.10)] flex flex-col gap-lg">
+      <div class="flex items-center justify-between pb-md border-b border-outline">
+        <h2 id="invite-dialog-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Invite member</h2>
+        <button id="close-invite-btn" type="button" aria-label="Close invite dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface/80 text-on-surface-secondary border border-outline hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form class="flex flex-col gap-lg" onsubmit="return false;">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email</span>
+          <input type="email" placeholder="teammate@vancestudio.example" class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Role</span>
+          <select class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="designer">Designer</option>
+            <option value="uiux">UI/UX designer</option>
+            <option value="frontend" selected>Frontend developer</option>
+            <option value="backend">Backend developer</option>
+            <option value="fullstack">Full-stack developer</option>
+            <option value="pm">Project manager</option>
+          </select>
+        </label>
+
+        <div class="flex items-center justify-end gap-sm pt-sm border-t border-outline">
+          <button id="cancel-invite-btn" type="button" class="inline-flex items-center justify-center px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary border border-primary hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Send invite</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const switcherBtn = document.getElementById('workspace-switcher-btn');
+      const switcherMenu = document.getElementById('workspace-switcher-menu');
+      const switcherLabel = document.getElementById('workspace-switcher-label');
+      const workspaceOptions = document.querySelectorAll('.workspace-option-btn');
+
+      if (switcherBtn && switcherMenu) {
+        switcherBtn.addEventListener('click', () => {
+          const isHidden = switcherMenu.hasAttribute('hidden');
+          switcherMenu.toggleAttribute('hidden', !isHidden);
+          switcherBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      workspaceOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          const label = opt.getAttribute('data-workspace-label');
+          if (switcherLabel && label) switcherLabel.textContent = label;
+          workspaceOptions.forEach(o => {
+            const isTarget = o === opt;
+            o.setAttribute('aria-selected', String(isTarget));
+            o.classList.toggle('bg-surface-secondary', isTarget);
+            o.classList.toggle('text-on-surface', isTarget);
+            o.classList.toggle('text-on-surface-secondary', !isTarget);
+            const chk = o.querySelector('.workspace-check');
+            if (chk) chk.classList.toggle('hidden', !isTarget);
+          });
+          if (switcherMenu && switcherBtn) {
+            switcherMenu.setAttribute('hidden', '');
+            switcherBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      document.querySelectorAll('.collector-toggle').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+          const isChecked = toggle.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          toggle.setAttribute('aria-checked', String(next));
+          toggle.classList.toggle('bg-primary', next);
+          toggle.classList.toggle('bg-outline-strong/60', !next);
+          const knob = toggle.querySelector('.toggle-knob');
+          if (knob) {
+            knob.classList.toggle('translate-x-4.5', next);
+            knob.classList.toggle('translate-x-1', !next);
+          }
+        });
+      });
+
+      const overlay = document.getElementById('invite-overlay');
+      const openBtn = document.getElementById('open-invite-btn');
+      const closeBtn = document.getElementById('close-invite-btn');
+      const cancelBtn = document.getElementById('cancel-invite-btn');
+
+      if (openBtn && overlay) {
+        openBtn.addEventListener('click', () => overlay.removeAttribute('hidden'));
+      }
+      [closeBtn, cancelBtn].forEach(btn => {
+        if (btn && overlay) {
+          btn.addEventListener('click', () => overlay.setAttribute('hidden', ''));
+        }
+      });
+
+      const inviteForm = overlay ? overlay.querySelector('form') : null;
+      if (inviteForm && overlay) {
+        inviteForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          overlay.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

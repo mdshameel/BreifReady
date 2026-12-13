@@ -1,0 +1,813 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sections — Meridian Online Store — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d12cb4e37ac35e04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F6F5F0',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEE7',
+        'on-surface': '#292A27',
+        'on-surface-secondary': '#5E5F57',
+        'secondary-text': '#777870',
+        'outline': '#E8E6DE',
+        'outline-strong': '#C7C7BE',
+        'primary': '#4A6785',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#12324E',
+        'secondary': '#7A9A84',
+        'on-secondary': '#173122',
+        'secondary-container': '#EBF3EE',
+        'on-secondary-container': '#193625',
+        'confirmed': '#7A9A84',
+        'confirmed-bg': '#EBF3EE',
+        'on-confirmed-bg': '#193625',
+        'unclear': '#B7893A',
+        'unclear-bg': '#FDF5E7',
+        'on-unclear-bg': '#432C00',
+        'missing': '#B5654F',
+        'missing-bg': '#FCEEEB',
+        'on-missing-bg': '#581D0D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '240px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Left Sidebar (verbatim shell) -->
+    <aside class="w-sidebar shrink-0 min-h-screen bg-surface border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-sm px-sm pt-xs">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">BriefReady</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-surface-secondary text-on-surface border border-outline transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#team" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Team</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-outline">
+        <div class="flex items-center gap-md px-sm py-xs rounded-md">
+          <div class="w-8 h-8 rounded-full bg-surface-secondary border border-outline flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">EV</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Vance</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Owner · Vance Studio</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Project Workspace -->
+    <main class="flex-1 min-w-0 p-2xl">
+      <div class="max-w-6xl mx-auto flex flex-col gap-xl">
+
+        <!-- Project Header + Top Step Bar -->
+        <header class="flex items-center justify-between gap-xl pb-lg border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change w-fit">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Projects</span>
+            </a>
+            <div class="flex items-baseline gap-md">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Meridian Online Store</h1>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Meridian Home Goods</span>
+            </div>
+          </div>
+
+          <!-- Top Step Bar: Sources, Analysis, Sections, Document -->
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Project workflow steps" class="inline-flex items-center gap-xs p-xs bg-surface-secondary border border-outline rounded-lg">
+              <button role="tab" id="step-sources" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-lg py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <i data-lucide="folder-open" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Sources</span>
+              </button>
+              <button role="tab" id="step-analysis" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-lg py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <i data-lucide="scan-search" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Analysis</span>
+              </button>
+              <button role="tab" id="step-sections" aria-selected="true" tabindex="0" class="inline-flex items-center gap-sm px-lg py-sm rounded-md bg-surface text-on-surface border border-outline shadow-[0_1px_2px_rgba(41,42,39,0.04)]">
+                <i data-lucide="layers" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Sections</span>
+              </button>
+              <button role="tab" id="step-document" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-sm px-lg py-sm rounded-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Document</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Slim Summary Bar + Board Actions -->
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-lg bg-surface border border-outline rounded-lg px-xl py-md shadow-[0_1px_2px_rgba(41,42,39,0.04)]">
+            <div class="flex items-center gap-md">
+              <i data-lucide="check-square" class="w-4 h-4 text-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">6 of 10 reviewed, 7 unresolved decisions</span>
+            </div>
+
+            <div class="flex items-center gap-sm">
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-secondary transition-colors duration-state-change ease-state-change">
+                <i data-lucide="folder-plus" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add section</span>
+              </button>
+
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-secondary transition-colors duration-state-change ease-state-change">
+                <i data-lucide="plus" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add requirement</span>
+              </button>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary border border-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Generate document</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary px-xs">Placement is suggested by Gemini. Drag items to change it.</p>
+        </div>
+
+        <!-- Role-Based Sections Board (2-column grid for calm spacing) -->
+        <div class="grid grid-cols-2 gap-xl items-start" data-workspace-type="company">
+
+          <!-- Section 1: Designer (2 -> items 4, 2) -->
+          <section aria-label="Designer section" class="bg-surface-secondary/50 border border-outline rounded-lg p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm px-xs">
+              <div class="flex items-center gap-sm">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Designer</h2>
+                <span class="inline-flex items-center justify-center min-w-5 h-5 px-sm rounded-full bg-surface text-on-surface-secondary border border-outline">
+                  <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">2</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" data-company-only class="inline-flex items-center gap-xs pl-xs pr-sm py-xs rounded-full bg-surface border border-outline text-on-surface hover:bg-surface-secondary transition-colors duration-state-change ease-state-change" aria-label="Assigned to Priya Nair">
+                  <span class="w-5 h-5 rounded-full bg-primary-container text-primary flex items-center justify-center text-[10px] font-medium shrink-0">PN</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Assigned to</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Priya Nair</span>
+                </button>
+                <button type="button" aria-label="Rename Designer section" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </button>
+                <button type="button" aria-label="Designer section menu" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                  <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-md">
+              <!-- #4 Modern, simple interface (Checked) -->
+              <article class="bg-surface border border-primary/50 rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-start gap-sm min-w-0">
+                    <button type="button" aria-label="Drag requirement" class="mt-0.5 text-on-surface-secondary hover:text-on-surface cursor-grab shrink-0">
+                      <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <div class="flex flex-col gap-xs min-w-0">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Modern, simple interface</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">What &#34;simple&#34; means in scope is undefined; needs decision.</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Unclear</span>
+                  </span>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-outline">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary">
+                    <i data-lucide="file-text" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">PDF · p.1</span>
+                  </span>
+                  <div class="flex items-center gap-md">
+                    <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                      <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Reviewed</span>
+                    </label>
+                    <button type="button" class="edit-req-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-primary bg-primary-container hover:opacity-90" aria-label="Edit Modern, simple interface">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- #2 Product detail information (Checked) -->
+              <article class="bg-surface border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-start gap-sm min-w-0">
+                    <button type="button" aria-label="Drag requirement" class="mt-0.5 text-on-surface-secondary hover:text-on-surface cursor-grab shrink-0">
+                      <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <div class="flex flex-col gap-xs min-w-0">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Product detail information: dimensions, care instructions, showroom availability</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Show dimensions, care instructions, and showroom availability on desktop.</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-confirmed-bg text-on-confirmed-bg border border-confirmed/30 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-confirmed" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Confirmed</span>
+                  </span>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-outline">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary">
+                    <i data-lucide="file-text" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">PDF · p.1</span>
+                  </span>
+                  <div class="flex items-center gap-md">
+                    <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                      <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Reviewed</span>
+                    </label>
+                    <button type="button" class="edit-req-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface" aria-label="Edit Product detail information">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Section 2: Frontend (2 -> items 1, 3) -->
+          <section aria-label="Frontend section" class="bg-surface-secondary/50 border border-outline rounded-lg p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm px-xs">
+              <div class="flex items-center gap-sm">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Frontend</h2>
+                <span class="inline-flex items-center justify-center min-w-5 h-5 px-sm rounded-full bg-surface text-on-surface-secondary border border-outline">
+                  <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">2</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" data-company-only class="inline-flex items-center gap-xs pl-xs pr-sm py-xs rounded-full bg-surface border border-outline text-on-surface hover:bg-surface-secondary transition-colors duration-state-change ease-state-change" aria-label="Assigned to Daniel Okoye">
+                  <span class="w-5 h-5 rounded-full bg-primary-container text-primary flex items-center justify-center text-[10px] font-medium shrink-0">DO</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Assigned to</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Daniel Okoye</span>
+                </button>
+                <button type="button" aria-label="Rename Frontend section" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </button>
+                <button type="button" aria-label="Frontend section menu" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                  <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-md">
+              <!-- #1 Product catalog with categories (Checked) -->
+              <article class="bg-surface border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-start gap-sm min-w-0">
+                    <button type="button" aria-label="Drag requirement" class="mt-0.5 text-on-surface-secondary hover:text-on-surface cursor-grab shrink-0">
+                      <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <div class="flex flex-col gap-xs min-w-0">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Product catalog with categories</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Filterable storefront views for lighting, ceramics, and textiles.</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-confirmed-bg text-on-confirmed-bg border border-confirmed/30 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-confirmed" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Confirmed</span>
+                  </span>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-outline">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary">
+                    <i data-lucide="message-square" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">WhatsApp · 10:14</span>
+                  </span>
+                  <div class="flex items-center gap-md">
+                    <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                      <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Reviewed</span>
+                    </label>
+                    <button type="button" class="edit-req-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface" aria-label="Edit Product catalog with categories">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- #3 Navigation with three main categories up front (Checked) -->
+              <article class="bg-surface border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-start gap-sm min-w-0">
+                    <button type="button" aria-label="Drag requirement" class="mt-0.5 text-on-surface-secondary hover:text-on-surface cursor-grab shrink-0">
+                      <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <div class="flex flex-col gap-xs min-w-0">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Navigation with three main categories up front</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Super clean top navigation with the three main product categories up front.</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-confirmed-bg text-on-confirmed-bg border border-confirmed/30 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-confirmed" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Confirmed</span>
+                  </span>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-outline">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary">
+                    <i data-lucide="mic" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Voice note · 0:00</span>
+                  </span>
+                  <div class="flex items-center gap-md">
+                    <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                      <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Reviewed</span>
+                    </label>
+                    <button type="button" class="edit-req-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface" aria-label="Edit Navigation">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Left Column Bottom: Backend (1 -> item 6) + Other (1 -> item 5) -->
+          <div class="flex flex-col gap-xl">
+            <!-- Section 3: Backend (1 -> item 6) -->
+            <section aria-label="Backend section" class="bg-surface-secondary/50 border border-outline rounded-lg p-lg flex flex-col gap-md">
+              <header class="flex items-center justify-between gap-sm px-xs">
+                <div class="flex items-center gap-sm">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Backend</h2>
+                  <span class="inline-flex items-center justify-center min-w-5 h-5 px-sm rounded-full bg-surface text-on-surface-secondary border border-outline">
+                    <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <button type="button" data-company-only class="inline-flex items-center gap-xs pl-xs pr-sm py-xs rounded-full bg-surface border border-outline text-on-surface hover:bg-surface-secondary transition-colors duration-state-change ease-state-change" aria-label="Assigned to Samira Haddad">
+                    <span class="w-5 h-5 rounded-full bg-primary-container text-primary flex items-center justify-center text-[10px] font-medium shrink-0">SH</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Assigned to</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Samira Haddad</span>
+                  </button>
+                  <button type="button" aria-label="Rename Backend section" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" aria-label="Backend section menu" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                    <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </header>
+
+              <!-- #6 Online payment (Checked) -->
+              <article class="bg-surface border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-start gap-sm min-w-0">
+                    <button type="button" aria-label="Drag requirement" class="mt-0.5 text-on-surface-secondary hover:text-on-surface cursor-grab shrink-0">
+                      <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <div class="flex flex-col gap-xs min-w-0">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Online payment</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Payment provider has not been decided yet.</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Unclear</span>
+                  </span>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-outline">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary">
+                    <i data-lucide="mic" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Voice note · 0:14</span>
+                  </span>
+                  <div class="flex items-center gap-md">
+                    <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                      <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Reviewed</span>
+                    </label>
+                    <button type="button" class="edit-req-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface" aria-label="Edit Online payment">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <!-- Section 4: Other (1 -> item 5) -->
+            <section aria-label="Other section" class="bg-surface-secondary/50 border border-outline rounded-lg p-lg flex flex-col gap-md">
+              <header class="flex items-center justify-between gap-sm px-xs">
+                <div class="flex items-center gap-sm">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Other</h2>
+                  <span class="inline-flex items-center justify-center min-w-5 h-5 px-sm rounded-full bg-surface text-on-surface-secondary border border-outline">
+                    <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <button type="button" data-company-only class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface border border-dashed border-outline-strong text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change" aria-label="Assign Other section">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Assign</span>
+                  </button>
+                  <button type="button" aria-label="Rename Other section" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" aria-label="Other section menu" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                    <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </header>
+
+              <!-- #5 Ready as soon as possible (Checked) -->
+              <article class="bg-surface border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-start gap-sm min-w-0">
+                    <button type="button" aria-label="Drag requirement" class="mt-0.5 text-on-surface-secondary hover:text-on-surface cursor-grab shrink-0">
+                      <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <div class="flex flex-col gap-xs min-w-0">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ready as soon as possible</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">No target launch date or milestone deadline was given.</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Unclear</span>
+                  </span>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-outline">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary">
+                    <i data-lucide="file-text" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">PDF · p.1</span>
+                  </span>
+                  <div class="flex items-center gap-md">
+                    <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                      <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Reviewed</span>
+                    </label>
+                    <button type="button" class="edit-req-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface" aria-label="Edit Ready as soon as possible">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </section>
+          </div>
+
+          <!-- Right Column Bottom: Unassigned (4 -> items 7, 8, 9, 10, role uncertain, not auto-assigned) -->
+          <section aria-label="Unassigned items" class="bg-background border border-dashed border-outline-strong rounded-lg p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm px-xs">
+              <div class="flex items-center gap-sm">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Unassigned</h2>
+                <span class="inline-flex items-center justify-center min-w-5 h-5 px-sm rounded-full bg-surface text-on-surface-secondary border border-outline">
+                  <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4</span>
+                </span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Role uncertain — drag to assign</span>
+              </div>
+              <button type="button" data-company-only class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface border border-dashed border-outline-strong text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change shrink-0" aria-label="Assign Unassigned items">
+                <i data-lucide="user-plus" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Assign</span>
+              </button>
+            </header>
+
+            <!-- #7 Customer accounts and login (Unchecked) -->
+            <article class="bg-surface border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div class="flex items-start gap-sm min-w-0">
+                  <button type="button" aria-label="Drag requirement" class="mt-0.5 text-on-surface-secondary hover:text-on-surface cursor-grab shrink-0">
+                    <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Customer accounts and login</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Whether customers need accounts is still undecided.</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30 shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Unclear</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between pt-sm border-t border-outline">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary">
+                  <i data-lucide="mic" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Voice note · 0:14</span>
+                </span>
+                <div class="flex items-center gap-md">
+                  <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                    <input type="checkbox" class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Reviewed</span>
+                  </label>
+                  <button type="button" class="edit-req-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface" aria-label="Edit Customer accounts and login">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- #8 Product data from SKU spreadsheet (Unchecked) -->
+            <article class="bg-surface border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div class="flex items-start gap-sm min-w-0">
+                  <button type="button" aria-label="Drag requirement" class="mt-0.5 text-on-surface-secondary hover:text-on-surface cursor-grab shrink-0">
+                    <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Product data from SKU spreadsheet</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Client will send the updated SKU spreadsheet; how it is loaded is not specified.</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-unclear-bg text-on-unclear-bg border border-unclear/30 shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-unclear" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Unclear</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between pt-sm border-t border-outline">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-secondary border border-outline text-on-surface-secondary">
+                  <i data-lucide="message-square" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">WhatsApp · 10:16</span>
+                </span>
+                <div class="flex items-center gap-md">
+                  <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                    <input type="checkbox" class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Reviewed</span>
+                  </label>
+                  <button type="button" class="edit-req-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface" aria-label="Edit Product data from SKU spreadsheet">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- #9 Who provides product photos and content (Unchecked) -->
+            <article class="bg-surface border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div class="flex items-start gap-sm min-w-0">
+                  <button type="button" aria-label="Drag requirement" class="mt-0.5 text-on-surface-secondary hover:text-on-surface cursor-grab shrink-0">
+                    <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Who provides product photos and content</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Determine whether client supplies final photography and copy.</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-missing-bg text-on-missing-bg border border-missing/30 shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-missing" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Missing</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between pt-sm border-t border-outline">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-missing-bg/50 border border-missing/20 text-on-missing-bg">
+                  <i data-lucide="help-circle" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Needs client input</span>
+                </span>
+                <div class="flex items-center gap-md">
+                  <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                    <input type="checkbox" class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Reviewed</span>
+                  </label>
+                  <button type="button" class="edit-req-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface" aria-label="Edit product photos and content">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- #10 Shipping and delivery options (Unchecked) -->
+            <article class="bg-surface border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div class="flex items-start gap-sm min-w-0">
+                  <button type="button" aria-label="Drag requirement" class="mt-0.5 text-on-surface-secondary hover:text-on-surface cursor-grab shrink-0">
+                    <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Shipping and delivery options</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Confirm supported shipping carriers, regions, or showroom pickup.</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-missing-bg text-on-missing-bg border border-missing/30 shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-missing" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Missing</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between pt-sm border-t border-outline">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-missing-bg/50 border border-missing/20 text-on-missing-bg">
+                  <i data-lucide="help-circle" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Needs client input</span>
+                </span>
+                <div class="flex items-center gap-md">
+                  <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                    <input type="checkbox" class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary focus:ring-offset-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Reviewed</span>
+                  </label>
+                  <button type="button" class="edit-req-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface" aria-label="Edit Shipping and delivery options">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Glassmorphic Edit Requirement Dialog -->
+  <div id="edit-req-overlay" class="fixed inset-0 z-40 flex items-end justify-end p-2xl pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="edit-req-title">
+    <div class="w-full max-w-md pointer-events-auto bg-surface/85 backdrop-blur-md border border-outline rounded-lg p-xl shadow-[0_12px_32px_rgba(41,42,39,0.10)] flex flex-col gap-lg">
+      <div class="flex items-center justify-between pb-md border-b border-outline">
+        <h2 id="edit-req-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Edit requirement</h2>
+        <button id="close-edit-req-btn" type="button" aria-label="Close edit dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface/80 text-on-surface-secondary border border-outline hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form class="flex flex-col gap-md" onsubmit="return false;">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Title</span>
+          <input type="text" value="Modern, simple interface" class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Description</span>
+          <textarea rows="3" class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-none">Define layout density, category navigation depth, and checkout simplicity.</textarea>
+        </label>
+
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Category</span>
+            <select class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="confirmed">Confirmed</option>
+              <option value="unclear" selected>Unclear</option>
+              <option value="missing">Missing</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Section</span>
+            <select class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="designer" selected>Designer</option>
+              <option value="frontend">Frontend</option>
+              <option value="backend">Backend</option>
+              <option value="other">Other</option>
+              <option value="unassigned">Unassigned</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs" data-company-only>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Assignee</span>
+            <select class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="priya" selected>Priya Nair</option>
+              <option value="daniel">Daniel Okoye</option>
+              <option value="samira">Samira Haddad</option>
+              <option value="elena">Elena Vance</option>
+              <option value="unassigned">Unassigned</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Source</span>
+            <input type="text" value="Meridian_Brief_v2.pdf" class="w-full px-md py-sm rounded-md bg-surface-secondary/70 border border-outline text-body-sm text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-sm pt-md border-t border-outline">
+          <button id="cancel-edit-req-btn" type="button" class="inline-flex items-center justify-center px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center px-lg py-sm rounded-md bg-primary text-on-primary border border-primary hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Save changes</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const board = document.querySelector('[data-workspace-type]');
+      const workspaceType = board ? board.getAttribute('data-workspace-type') : 'company';
+      if (workspaceType === 'freelancer') {
+        document.querySelectorAll('[data-company-only]').forEach(el => el.setAttribute('hidden', ''));
+      }
+
+      const overlay = document.getElementById('edit-req-overlay');
+      const closeBtn = document.getElementById('close-edit-req-btn');
+      const cancelBtn = document.getElementById('cancel-edit-req-btn');
+      const editBtns = document.querySelectorAll('.edit-req-btn');
+
+      editBtns.forEach(btn => {
+        btn.addEventListener('click', () => overlay && overlay.removeAttribute('hidden'));
+      });
+      [closeBtn, cancelBtn].forEach(btn => {
+        if (btn && overlay) {
+          btn.addEventListener('click', () => overlay.setAttribute('hidden', ''));
+        }
+      });
+
+      const editForm = overlay ? overlay.querySelector('form') : null;
+      if (editForm && overlay) {
+        editForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          overlay.setAttribute('hidden', '');
+        });
+      }
+
+      const stepRoutes = {
+        'step-sources': '../project-sources/ProjectSources.html',
+        'step-analysis': '../project-analysis/ProjectAnalysis.html',
+        'step-sections': 'ProjectSections.html',
+        'step-document': '../project-document/ProjectDocument.html'
+      };
+      Object.entries(stepRoutes).forEach(([id, href]) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => { window.location.href = href; });
+      });
+
+      const generateDocBtn = document.querySelector('button[data-component-id="button-primary"]');
+      if (generateDocBtn) {
+        generateDocBtn.addEventListener('click', () => {
+          window.location.href = '../project-document/ProjectDocument.html';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

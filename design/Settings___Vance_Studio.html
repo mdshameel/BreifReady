@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Vance Studio — BriefReady</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d12cb4e37ac35e04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F6F5F0',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEE7',
+        'on-surface': '#292A27',
+        'on-surface-secondary': '#5E5F57',
+        'secondary-text': '#777870',
+        'outline': '#E8E6DE',
+        'outline-strong': '#C7C7BE',
+        'primary': '#4A6785',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#12324E',
+        'secondary': '#7A9A84',
+        'on-secondary': '#173122',
+        'secondary-container': '#EBF3EE',
+        'on-secondary-container': '#193625',
+        'confirmed': '#7A9A84',
+        'confirmed-bg': '#EBF3EE',
+        'on-confirmed-bg': '#193625',
+        'unclear': '#B7893A',
+        'unclear-bg': '#FDF5E7',
+        'on-unclear-bg': '#432C00',
+        'missing': '#B5654F',
+        'missing-bg': '#FCEEEB',
+        'on-missing-bg': '#581D0D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '240px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Left Sidebar (verbatim shell from Dashboard & Team) -->
+    <aside class="w-sidebar shrink-0 min-h-screen bg-surface border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-lg">
+        <!-- Brand Wordmark -->
+        <div class="flex items-center gap-sm px-sm pt-xs">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">BriefReady</span>
+        </div>
+
+        <!-- Workspace Switcher -->
+        <div class="relative">
+          <button id="workspace-switcher-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-sm px-md py-sm rounded-md bg-surface-secondary/70 border border-outline text-on-surface hover:bg-surface-secondary transition-colors duration-state-change ease-state-change">
+            <span id="workspace-switcher-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Vance Studio · Company</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <div id="workspace-switcher-menu" role="listbox" aria-label="Switch workspace" hidden class="absolute left-0 right-0 top-full mt-xs z-30 bg-surface/95 backdrop-blur-md border border-outline rounded-md p-xs shadow-[0_8px_24px_rgba(41,42,39,0.10)] flex flex-col gap-xs">
+            <button type="button" role="option" aria-selected="true" data-workspace-option="company" data-workspace-label="Vance Studio · Company" class="workspace-option-btn w-full text-left px-sm py-sm rounded-sm bg-surface-secondary text-on-surface flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Vance Studio (Company)</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-primary shrink-0 workspace-check" aria-hidden="true"></i>
+            </button>
+            <button type="button" role="option" aria-selected="false" data-workspace-option="freelancer" data-workspace-label="Elena Vance · Freelancer" class="workspace-option-btn w-full text-left px-sm py-sm rounded-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface flex items-center justify-between gap-xs transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Elena Vance (Personal, freelancer)</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-primary shrink-0 workspace-check hidden" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../team/Team.html" class="flex items-center gap-md px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Team</span>
+          </a>
+          <a href="Settings.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-surface-secondary text-on-surface border border-outline transition-colors duration-state-change ease-state-change">
+            <i data-lucide="settings" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile at Bottom -->
+      <div class="pt-lg border-t border-outline">
+        <div class="flex items-center gap-md px-sm py-xs rounded-md">
+          <div class="w-8 h-8 rounded-full bg-surface-secondary border border-outline flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">EV</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Vance</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Owner · Vance Studio</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-2xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-xl">
+
+        <!-- Header: "Settings" + Single "Save" Primary Button -->
+        <header class="flex items-center justify-between gap-xl pb-lg border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Settings</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Configure workspace preferences, default project sections, analysis model, and document defaults.</p>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <span id="save-feedback" hidden data-design-text-token="label-md" class="font-label text-label-md text-secondary">Saved</span>
+            <!-- COMPONENT: button-primary -->
+            <button id="save-settings-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-sm rounded-md bg-primary text-on-primary border border-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change shrink-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Save</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Sub-navigation + Settings Forms -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+
+          <!-- Left Sub-Navigation -->
+          <aside class="col-span-3 sticky top-2xl">
+            <nav aria-label="Settings sections" class="flex flex-col gap-xs">
+              <a href="#sec-profile" class="settings-nav-link px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary/70 hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                Profile
+              </a>
+              <a href="#sec-workspace" aria-current="location" class="settings-nav-link px-md py-sm rounded-md bg-surface text-on-surface border border-outline shadow-[0_1px_2px_rgba(41,42,39,0.04)] font-label text-label-lg transition-colors duration-state-change">
+                Workspace
+              </a>
+              <a href="#sec-sections-roles" class="settings-nav-link px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary/70 hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                Sections and roles
+              </a>
+              <a href="#sec-analysis-data" class="settings-nav-link px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary/70 hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                Analysis and data
+              </a>
+              <a href="#sec-document-defaults" class="settings-nav-link px-md py-sm rounded-md text-on-surface-secondary hover:bg-surface-secondary/70 hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                Document defaults
+              </a>
+            </nav>
+          </aside>
+
+          <!-- Right Settings Panels -->
+          <div class="col-span-9 flex flex-col gap-xl">
+
+            <!-- Group 1: Workspace (Active / Primary Focus) -->
+            <section id="sec-workspace" aria-label="Workspace settings" class="bg-surface border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-lg">
+              <div class="pb-md border-b border-outline">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Workspace</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">General workspace identity, collaboration mode, and formatting preferences.</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-lg">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Workspace name</span>
+                  <input type="text" value="Vance Studio" class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Type</span>
+                  <div role="group" aria-label="Workspace type" class="grid grid-cols-2 gap-xs p-xs bg-surface-secondary border border-outline rounded-md">
+                    <button type="button" id="ws-type-company" aria-pressed="true" class="px-md py-xs rounded-sm bg-surface text-on-surface border border-outline shadow-[0_1px_2px_rgba(41,42,39,0.04)] font-label text-label-lg transition-colors duration-state-change">
+                      Company
+                    </button>
+                    <button type="button" id="ws-type-personal" aria-pressed="false" class="px-md py-xs rounded-sm text-on-surface-secondary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                      Personal
+                    </button>
+                  </div>
+                </div>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Default currency</span>
+                  <select class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option value="USD" selected>USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="CAD">CAD ($)</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Date format</span>
+                  <select class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option value="MMM D, YYYY" selected>MMM D, YYYY (Dec 11, 2026)</option>
+                    <option value="DD/MM/YYYY">DD/MM/YYYY (11/12/2026)</option>
+                    <option value="YYYY-MM-DD">YYYY-MM-DD (2026-12-11)</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <!-- Group 2: Sections and roles -->
+            <section id="sec-sections-roles" aria-label="Sections and roles" class="bg-surface border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-lg">
+              <div class="flex items-center justify-between gap-lg pb-md border-b border-outline">
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Sections and roles</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Default sections created for new projects.</p>
+                </div>
+                <button id="add-default-section-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-secondary transition-colors duration-state-change shrink-0">
+                  <i data-lucide="plus" class="w-4 h-4 text-on-surface-secondary" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Add section</span>
+                </button>
+              </div>
+
+              <ul id="default-sections-list" class="divide-y divide-outline border border-outline rounded-md bg-background/40">
+                <li class="px-lg py-md flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-md">
+                    <button type="button" aria-label="Reorder Designer" class="text-on-surface-secondary hover:text-on-surface cursor-grab">
+                      <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Designer</span>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <button type="button" aria-label="Rename Designer" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" aria-label="Remove Designer" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </li>
+
+                <li class="px-lg py-md flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-md">
+                    <button type="button" aria-label="Reorder Frontend" class="text-on-surface-secondary hover:text-on-surface cursor-grab">
+                      <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Frontend</span>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <button type="button" aria-label="Rename Frontend" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" aria-label="Remove Frontend" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </li>
+
+                <li class="px-lg py-md flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-md">
+                    <button type="button" aria-label="Reorder Backend" class="text-on-surface-secondary hover:text-on-surface cursor-grab">
+                      <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Backend</span>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <button type="button" aria-label="Rename Backend" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" aria-label="Remove Backend" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </li>
+
+                <li class="px-lg py-md flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-md">
+                    <button type="button" aria-label="Reorder Other" class="text-on-surface-secondary hover:text-on-surface cursor-grab">
+                      <i data-lucide="grip-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Other</span>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <button type="button" aria-label="Rename Other" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" aria-label="Remove Other" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-secondary hover:bg-surface hover:text-on-surface">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Group 3: Analysis and data -->
+            <section id="sec-analysis-data" aria-label="Analysis and data" class="bg-surface border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-lg">
+              <div class="pb-md border-b border-outline">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Analysis and data</h2>
+              </div>
+
+              <div class="grid grid-cols-2 gap-lg items-center">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gemini connection</span>
+                  <div>
+                    <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-secondary text-on-surface border border-outline">
+                      <i data-lucide="check" class="w-3.5 h-3.5 text-secondary" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Connected</span>
+                    </span>
+                  </div>
+                </div>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Model</span>
+                  <select class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option value="default" selected>Default (recommended)</option>
+                    <option value="pro">Gemini 2.5 Pro</option>
+                  </select>
+                </label>
+              </div>
+
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Files you add are sent to Google Gemini for analysis.
+              </p>
+            </section>
+
+            <!-- Group 4: Document defaults -->
+            <section id="sec-document-defaults" aria-label="Document defaults" class="bg-surface border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(41,42,39,0.04)] flex flex-col gap-lg">
+              <div class="pb-md border-b border-outline">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Document defaults</h2>
+              </div>
+
+              <div class="grid grid-cols-2 gap-lg">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Company name</span>
+                  <input type="text" value="Vance Studio" class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Unresolved-information label</span>
+                  <input type="text" value="To be confirmed" class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="col-span-2 flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Footer text</span>
+                  <input type="text" value="Prepared by Vance Studio · Requirements specification" class="w-full px-md py-sm rounded-md bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const switcherBtn = document.getElementById('workspace-switcher-btn');
+      const switcherMenu = document.getElementById('workspace-switcher-menu');
+      const switcherLabel = document.getElementById('workspace-switcher-label');
+      const workspaceOptions = document.querySelectorAll('.workspace-option-btn');
+
+      if (switcherBtn && switcherMenu) {
+        switcherBtn.addEventListener('click', () => {
+          const isHidden = switcherMenu.hasAttribute('hidden');
+          switcherMenu.toggleAttribute('hidden', !isHidden);
+          switcherBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      workspaceOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          const label = opt.getAttribute('data-workspace-label');
+          if (switcherLabel && label) switcherLabel.textContent = label;
+          workspaceOptions.forEach(o => {
+            const isTarget = o === opt;
+            o.setAttribute('aria-selected', String(isTarget));
+            o.classList.toggle('bg-surface-secondary', isTarget);
+            o.classList.toggle('text-on-surface', isTarget);
+            o.classList.toggle('text-on-surface-secondary', !isTarget);
+            const chk = o.querySelector('.workspace-check');
+            if (chk) chk.classList.toggle('hidden', !isTarget);
+          });
+          if (switcherMenu && switcherBtn) {
+            switcherMenu.setAttribute('hidden', '');
+            switcherBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      const companyBtn = document.getElementById('ws-type-company');
+      const personalBtn = document.getElementById('ws-type-personal');
+      const activeType = ['bg-surface', 'text-on-surface', 'border', 'border-outline', 'shadow-[0_1px_2px_rgba(41,42,39,0.04)]'];
+      const inactiveType = ['text-on-surface-secondary', 'hover:text-on-surface'];
+
+      function setWorkspaceType(type) {
+        const isCompany = type === 'company';
+        companyBtn.setAttribute('aria-pressed', String(isCompany));
+        personalBtn.setAttribute('aria-pressed', String(!isCompany));
+        activeType.forEach(c => {
+          companyBtn.classList.toggle(c, isCompany);
+          personalBtn.classList.toggle(c, !isCompany);
+        });
+        inactiveType.forEach(c => {
+          companyBtn.classList.toggle(c, !isCompany);
+          personalBtn.classList.toggle(c, isCompany);
+        });
+      }
+
+      if (companyBtn && personalBtn) {
+        companyBtn.addEventListener('click', () => setWorkspaceType('company'));
+        personalBtn.addEventListener('click', () => setWorkspaceType('personal'));
+      }
+
+      const subNavLinks = document.querySelectorAll('.settings-nav-link');
+      const activeSubNav = ['bg-surface', 'text-on-surface', 'border', 'border-outline', 'shadow-[0_1px_2px_rgba(41,42,39,0.04)]'];
+      const inactiveSubNav = ['text-on-surface-secondary', 'hover:bg-surface-secondary/70', 'hover:text-on-surface'];
+
+      subNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          subNavLinks.forEach(l => {
+            const isTarget = l === link;
+            if (isTarget) l.setAttribute('aria-current', 'location');
+            else l.removeAttribute('aria-current');
+            activeSubNav.forEach(c => l.classList.toggle(c, isTarget));
+            inactiveSubNav.forEach(c => l.classList.toggle(c, !isTarget));
+          });
+        });
+      });
+
+      const saveBtn = document.getElementById('save-settings-btn');
+      const saveFeedback = document.getElementById('save-feedback');
+      if (saveBtn && saveFeedback) {
+        saveBtn.addEventListener('click', () => {
+          saveFeedback.removeAttribute('hidden');
+          setTimeout(() => saveFeedback.setAttribute('hidden', ''), 2000);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

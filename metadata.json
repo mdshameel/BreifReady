@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady",
+  "description": "Turn messy client briefs, messages, voice notes, and transcripts into clear, actionable requirements documents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

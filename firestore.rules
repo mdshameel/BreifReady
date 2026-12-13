@@ -1,0 +1,465 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isNullableString(val, maxLen) {
+      return val == null || (val is string && val.size() <= maxLen);
+    }
+
+    function isNullableId(val) {
+      return val == null || isValidId(val);
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isProjectOwner(projectId) {
+      return exists(/databases/$(database)/documents/projects/$(projectId)) &&
+        get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidWorkspaceSettings(s) {
+      return s is map &&
+        s.keys().hasAll([
+          'workspaceName', 'currency', 'dateFormat', 'defaultSections',
+          'companyName', 'unresolvedLabel', 'footerText'
+        ]) &&
+        s.keys().hasOnly([
+          'workspaceName', 'currency', 'dateFormat', 'defaultSections',
+          'companyName', 'unresolvedLabel', 'footerText'
+        ]) &&
+        s.workspaceName is string && s.workspaceName.size() >= 1 && s.workspaceName.size() <= 80 &&
+        s.currency in ['USD', 'EUR', 'GBP', 'CAD'] &&
+        s.dateFormat in ['MMM D, YYYY', 'DD/MM/YYYY', 'YYYY-MM-DD'] &&
+        s.defaultSections is list &&
+        s.defaultSections.size() >= 1 &&
+        s.defaultSections.size() <= 20 &&
+        s.defaultSections[0] is string &&
+        s.defaultSections[0].size() >= 1 &&
+        s.defaultSections[0].size() <= 80 &&
+        s.companyName is string && s.companyName.size() >= 1 && s.companyName.size() <= 120 &&
+        s.unresolvedLabel is string && s.unresolvedLabel.size() >= 1 && s.unresolvedLabel.size() <= 80 &&
+        s.footerText is string && s.footerText.size() <= 240;
+    }
+
+    function isValidTeamMember(m) {
+      return m is map &&
+        m.keys().hasAll([
+          'id', 'name', 'initials', 'role', 'email',
+          'avatarBg', 'avatarText', 'isCollector', 'status', 'projectCount'
+        ]) &&
+        m.keys().hasOnly([
+          'id', 'name', 'initials', 'role', 'email',
+          'avatarBg', 'avatarText', 'isCollector', 'status', 'projectCount', 'isSample'
+        ]) &&
+        isValidId(m.id) &&
+        m.name is string && m.name.size() >= 1 && m.name.size() <= 120 &&
+        m.initials is string && m.initials.size() >= 1 && m.initials.size() <= 4 &&
+        m.role is string && m.role.size() >= 1 && m.role.size() <= 80 &&
+        m.email is string && m.email.size() <= 254 &&
+        m.avatarBg is string && m.avatarBg.size() >= 1 && m.avatarBg.size() <= 20 &&
+        m.avatarText is string && m.avatarText.size() >= 1 && m.avatarText.size() <= 20 &&
+        m.isCollector is bool &&
+        m.status in ['active', 'invited'] &&
+        m.projectCount is int && m.projectCount >= 0 && m.projectCount <= 1000 &&
+        (!('isSample' in m) || m.isSample is bool);
+    }
+
+    function isValidWorkspaceProfile(data, uid) {
+      return data.keys().hasAll([
+          'ownerId', 'workspaceName', 'workspaceMode', 'settings',
+          'teamMembers', 'studioRoles', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'workspaceName', 'workspaceMode', 'settings',
+          'teamMembers', 'studioRoles', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string &&
+        data.ownerId == request.auth.uid &&
+        data.ownerId == uid &&
+        isValidId(data.ownerId) &&
+        data.workspaceName is string && data.workspaceName.size() >= 1 && data.workspaceName.size() <= 80 &&
+        data.workspaceMode in ['company', 'freelancer'] &&
+        isValidWorkspaceSettings(data.settings) &&
+        data.teamMembers is list &&
+        data.teamMembers.size() >= 1 &&
+        data.teamMembers.size() <= 50 &&
+        isValidTeamMember(data.teamMembers[0]) &&
+        data.studioRoles is list &&
+        data.studioRoles.size() >= 1 &&
+        data.studioRoles.size() <= 30 &&
+        data.studioRoles[0] is string &&
+        data.studioRoles[0].size() >= 1 &&
+        data.studioRoles[0].size() <= 80 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data, projectId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'workspaceName', 'workspaceMode', 'name', 'clientName',
+          'description', 'status', 'sourceCount', 'confirmedCount', 'unclearCount',
+          'missingCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'workspaceName', 'workspaceMode', 'name', 'clientName',
+          'description', 'status', 'sourceCount', 'confirmedCount', 'unclearCount',
+          'missingCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == projectId &&
+        isValidId(data.id) &&
+        data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId) &&
+        data.workspaceName is string && data.workspaceName.size() >= 1 && data.workspaceName.size() <= 80 &&
+        data.workspaceMode in ['company', 'freelancer'] &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 140 &&
+        data.description is string && data.description.size() <= 2000 &&
+        data.status in ['active', 'draft', 'archived'] &&
+        data.sourceCount is int && data.sourceCount >= 0 && data.sourceCount <= 500 &&
+        data.confirmedCount is int && data.confirmedCount >= 0 && data.confirmedCount <= 1000 &&
+        data.unclearCount is int && data.unclearCount >= 0 && data.unclearCount <= 1000 &&
+        data.missingCount is int && data.missingCount >= 0 && data.missingCount <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSourceMeta(meta) {
+      return meta is map &&
+        meta.keys().hasOnly(['fileName', 'fileSize', 'duration', 'pages', 'channel', 'sourceLabel', 'errorMessage']) &&
+        (!('fileName' in meta) || isNullableString(meta.fileName, 200)) &&
+        (!('fileSize' in meta) || isNullableString(meta.fileSize, 40)) &&
+        (!('duration' in meta) || isNullableString(meta.duration, 40)) &&
+        (!('pages' in meta) || isNullableString(meta.pages, 40)) &&
+        (!('channel' in meta) || isNullableString(meta.channel, 60)) &&
+        (!('sourceLabel' in meta) || isNullableString(meta.sourceLabel, 80)) &&
+        (!('errorMessage' in meta) || isNullableString(meta.errorMessage, 300));
+    }
+
+    function isValidSource(data, projectId, sourceId) {
+      return data.keys().hasAll([
+          'id', 'projectId', 'ownerId', 'type', 'name', 'status', 'text', 'meta', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'projectId', 'ownerId', 'type', 'name', 'status', 'text', 'meta', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == sourceId &&
+        isValidId(data.id) &&
+        data.projectId == projectId &&
+        isValidId(data.projectId) &&
+        data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId) &&
+        data.type in ['text', 'file', 'audio', 'video', 'transcript'] &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+        data.status in ['uploaded', 'processing', 'ready', 'failed'] &&
+        data.text is string && data.text.size() <= 200000 &&
+        isValidSourceMeta(data.meta) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSection(data, projectId, sectionId) {
+      return data.keys().hasAll([
+          'id', 'projectId', 'ownerId', 'name', 'order', 'assigneeId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'projectId', 'ownerId', 'name', 'order', 'assigneeId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == sectionId &&
+        isValidId(data.id) &&
+        data.projectId == projectId &&
+        isValidId(data.projectId) &&
+        data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.order is int && data.order >= 0 && data.order <= 1000 &&
+        isNullableString(data.assigneeId, 80) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRequirement(data, projectId, requirementId) {
+      return data.keys().hasAll([
+          'id', 'projectId', 'ownerId', 'title', 'description', 'category',
+          'sourceId', 'location', 'quote', 'quoteVerified', 'decisionNeeded',
+          'questionForClient', 'sectionId', 'assigneeId', 'origin',
+          'reviewed', 'completed', 'clientConfirmed', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'projectId', 'ownerId', 'title', 'description', 'category',
+          'sourceId', 'location', 'quote', 'quoteVerified', 'decisionNeeded',
+          'questionForClient', 'sectionId', 'assigneeId', 'origin',
+          'reviewed', 'completed', 'clientConfirmed', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == requirementId &&
+        isValidId(data.id) &&
+        data.projectId == projectId &&
+        isValidId(data.projectId) &&
+        data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 240 &&
+        data.description is string && data.description.size() <= 4000 &&
+        data.category in ['confirmed', 'unclear', 'missing'] &&
+        isNullableId(data.sourceId) &&
+        isNullableString(data.location, 160) &&
+        isNullableString(data.quote, 2000) &&
+        data.quoteVerified is bool &&
+        isNullableString(data.decisionNeeded, 1000) &&
+        isNullableString(data.questionForClient, 1000) &&
+        isNullableId(data.sectionId) &&
+        isNullableString(data.assigneeId, 80) &&
+        data.origin in ['ai', 'manual'] &&
+        data.reviewed is bool &&
+        data.completed is bool &&
+        (!data.completed || data.reviewed) &&
+        (data.category != 'missing' || data.quote == null) &&
+        data.clientConfirmed in ['not_sent', 'awaiting', 'confirmed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProjectDocument(data, projectId, docId) {
+      return data.keys().hasAll([
+          'id', 'projectId', 'ownerId', 'overview', 'scope', 'timeline', 'budget', 'customNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'projectId', 'ownerId', 'overview', 'scope', 'timeline', 'budget', 'customNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == docId &&
+        isValidId(data.id) &&
+        data.projectId == projectId &&
+        isValidId(data.projectId) &&
+        data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId) &&
+        data.overview is string && data.overview.size() <= 10000 &&
+        data.scope is string && data.scope.size() <= 10000 &&
+        data.timeline is string && data.timeline.size() <= 2000 &&
+        data.budget is string && data.budget.size() <= 2000 &&
+        data.customNotes is string && data.customNotes.size() <= 10000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Per-User Private Workspace Profile ---
+    match /users/{uid}/workspace/{docId} {
+      allow get: if isVerifiedUser() &&
+        isValidId(uid) &&
+        docId == 'main' &&
+        request.auth.uid == uid &&
+        (resource == null || existing().ownerId == request.auth.uid);
+
+      allow list: if false;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(uid) &&
+        docId == 'main' &&
+        request.auth.uid == uid &&
+        isValidWorkspaceProfile(incoming(), uid) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(uid) &&
+        docId == 'main' &&
+        request.auth.uid == uid &&
+        isValidWorkspaceProfile(incoming(), uid) &&
+        existing().ownerId == request.auth.uid &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['workspaceMode', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['workspaceName', 'settings', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['teamMembers', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['studioRoles', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'workspaceName', 'workspaceMode', 'settings', 'teamMembers', 'studioRoles', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(uid) &&
+        docId == 'main' &&
+        request.auth.uid == uid &&
+        existing().ownerId == request.auth.uid;
+    }
+
+    // --- Projects Collection ---
+    match /projects/{projectId} {
+      allow get: if isVerifiedUser() && isValidId(projectId) && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedUser() && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(projectId) &&
+        isValidProject(incoming(), projectId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(projectId) &&
+        isValidProject(incoming(), projectId) &&
+        existing().ownerId == request.auth.uid &&
+        existing().status != 'archived' &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'clientName', 'description', 'workspaceMode', 'status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['sourceCount', 'confirmedCount', 'unclearCount', 'missingCount', 'updatedAt'])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(projectId) && existing().ownerId == request.auth.uid;
+
+      // --- Sources Subcollection ---
+      match /sources/{sourceId} {
+        allow get: if isVerifiedUser() && isValidId(projectId) && isValidId(sourceId) && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+        allow list: if isVerifiedUser() && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(sourceId) &&
+          isValidSource(incoming(), projectId, sourceId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isProjectOwner(projectId);
+
+        allow update: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(sourceId) &&
+          isValidSource(incoming(), projectId, sourceId) &&
+          existing().ownerId == request.auth.uid &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().projectId == existing().projectId &&
+          incoming().id == existing().id &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          isProjectOwner(projectId) &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'meta', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'text', 'status', 'meta', 'updatedAt'])
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(projectId) && isValidId(sourceId) && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+      }
+
+      // --- Sections Subcollection ---
+      match /sections/{sectionId} {
+        allow get: if isVerifiedUser() && isValidId(projectId) && isValidId(sectionId) && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+        allow list: if isVerifiedUser() && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(sectionId) &&
+          isValidSection(incoming(), projectId, sectionId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isProjectOwner(projectId);
+
+        allow update: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(sectionId) &&
+          isValidSection(incoming(), projectId, sectionId) &&
+          existing().ownerId == request.auth.uid &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().projectId == existing().projectId &&
+          incoming().id == existing().id &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          isProjectOwner(projectId) &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['order', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['assigneeId', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'order', 'assigneeId', 'updatedAt'])
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(projectId) && isValidId(sectionId) && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+      }
+
+      // --- Requirements Subcollection ---
+      match /requirements/{requirementId} {
+        allow get: if isVerifiedUser() && isValidId(projectId) && isValidId(requirementId) && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+        allow list: if isVerifiedUser() && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(requirementId) &&
+          isValidRequirement(incoming(), projectId, requirementId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isProjectOwner(projectId);
+
+        allow update: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(requirementId) &&
+          isValidRequirement(incoming(), projectId, requirementId) &&
+          existing().ownerId == request.auth.uid &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().projectId == existing().projectId &&
+          incoming().id == existing().id &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          isProjectOwner(projectId) &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['reviewed', 'completed', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['sectionId', 'assigneeId', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'description', 'category', 'sourceId', 'location', 'quote',
+              'quoteVerified', 'decisionNeeded', 'questionForClient',
+              'sectionId', 'assigneeId', 'reviewed', 'completed', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(projectId) && isValidId(requirementId) && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+      }
+
+      // --- Documents Subcollection ---
+      match /documents/{docId} {
+        allow get: if isVerifiedUser() && isValidId(projectId) && isValidId(docId) && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+        allow list: if isVerifiedUser() && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(docId) &&
+          isValidProjectDocument(incoming(), projectId, docId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isProjectOwner(projectId);
+
+        allow update: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(docId) &&
+          isValidProjectDocument(incoming(), projectId, docId) &&
+          existing().ownerId == request.auth.uid &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().projectId == existing().projectId &&
+          incoming().id == existing().id &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          isProjectOwner(projectId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['overview', 'scope', 'timeline', 'budget', 'customNotes', 'updatedAt']);
+
+        allow delete: if isVerifiedUser() && isValidId(projectId) && isValidId(docId) && existing().ownerId == request.auth.uid && isProjectOwner(projectId);
+      }
+    }
+  }
+}
