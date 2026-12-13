@@ -9,7 +9,7 @@ BriefReady collects what a client said across WhatsApp threads, PDF briefs, voic
 ![Gemini](https://img.shields.io/badge/Google-Gemini%20API-4285F4?logo=google&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Firestore%20%26%20Auth-FFCA28?logo=firebase&logoColor=black)
 
-Hackathon project by team **mdshameel738**: Mohammed Shameel H and Chaitanya G Goravar.
+
 
 ![Analysis screen: a requirement selected and its quote highlighted in the source](docs/screenshots/analysis.png)
 
