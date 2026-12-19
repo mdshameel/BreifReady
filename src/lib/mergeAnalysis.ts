@@ -1,5 +1,5 @@
 import type { AnalyzeSummary, VerifiedRequirementDraft } from './api';
-import type { CreateRequirementInput, Requirement, Section } from './types';
+import type { ChecksRunStatus, CreateRequirementInput, Requirement, Section } from './types';
 
 export interface AnalysisMergePlan {
   preserved: Requirement[];
@@ -8,6 +8,7 @@ export interface AnalysisMergePlan {
   skippedDuplicates: number;
   summary: AnalyzeSummary;
   analyzedSourceIds: string[];
+  checksStatus?: ChecksRunStatus;
 }
 
 function normalizeTitle(title: string): string {
@@ -50,6 +51,7 @@ export function draftToCreateInput(
     reviewed: false,
     completed: false,
     clientConfirmed: 'not_sent',
+    ...(draft.checks !== undefined ? { checks: draft.checks } : {}),
   };
 }
 
@@ -64,6 +66,7 @@ export function buildAnalysisMergePlan(params: {
   sections: Section[];
   summary: AnalyzeSummary;
   analyzedSourceIds: string[];
+  checksStatus?: ChecksRunStatus;
 }): AnalysisMergePlan {
   const preserved: Requirement[] = [];
   const replaceableAi: Requirement[] = [];
@@ -98,6 +101,7 @@ export function buildAnalysisMergePlan(params: {
     skippedDuplicates,
     summary: params.summary,
     analyzedSourceIds: params.analyzedSourceIds,
+    ...(params.checksStatus !== undefined ? { checksStatus: params.checksStatus } : {}),
   };
 }
 

@@ -203,4 +203,35 @@ export const DIRTY_DOZEN_PAYLOADS: AdversarialTestCase[] = [
     auth: { uid: 'user_1', email_verified: true },
     expectedResult: 'PERMISSION_DENIED',
   },
+  {
+    id: 'CHK-01',
+    name: 'Requirement Checks Shadow Ghost Key Injection',
+    operation: 'update',
+    path: '/projects/proj_meridian/requirements/req_1',
+    auth: { uid: 'user_1', email_verified: true },
+    payload: {
+      checks: {
+        explicit: 'pass',
+        vague: false,
+        placement: 'suggested',
+        probability: 0.99,
+      },
+    },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'CHK-02',
+    name: 'Requirement Checks Invalid Enum and Non-Boolean Vague',
+    operation: 'update',
+    path: '/projects/proj_meridian/requirements/req_1',
+    auth: { uid: 'user_1', email_verified: true },
+    payload: {
+      checks: {
+        explicit: 'always_true',
+        vague: 'yes',
+        placement: 'auto',
+      },
+    },
+    expectedResult: 'PERMISSION_DENIED',
+  },
 ];

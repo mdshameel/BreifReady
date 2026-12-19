@@ -40,6 +40,7 @@ import {
 import {
   SCHEMA_LIMITS,
   generateSafeId,
+  sanitizeRequirementChecks,
   sanitizeStudioRoles,
   sanitizeTeamMembers,
   sanitizeWorkspaceSettings,
@@ -419,6 +420,12 @@ export class FirestoreBriefReadyStore implements IBriefReadyStore {
       const requirements: Requirement[] = reqSnap.docs
         .map((d) => {
           const data = d.data();
+          const checks =
+            'checks' in data
+              ? data.checks === null
+                ? null
+                : sanitizeRequirementChecks(data.checks)
+              : undefined;
           return {
             id: String(data.id ?? d.id),
             projectId,
@@ -437,6 +444,7 @@ export class FirestoreBriefReadyStore implements IBriefReadyStore {
             reviewed: Boolean(data.reviewed),
             completed: Boolean(data.completed),
             clientConfirmed: (data.clientConfirmed ?? 'not_sent') as Requirement['clientConfirmed'],
+            ...(checks !== undefined ? { checks } : {}),
             createdAt: toIsoString(data.createdAt),
             updatedAt: toIsoString(data.updatedAt),
           };
@@ -934,6 +942,12 @@ export class FirestoreBriefReadyStore implements IBriefReadyStore {
   }
 
   async addRequirement(projectId: string, input: CreateRequirementInput): Promise<Requirement> {
+    const cleanChecks =
+      input.checks === undefined
+        ? undefined
+        : input.checks === null
+          ? null
+          : sanitizeRequirementChecks(input.checks);
     const normalized: CreateRequirementInput = {
       ...input,
       title: input.title.trim(),
@@ -944,6 +958,7 @@ export class FirestoreBriefReadyStore implements IBriefReadyStore {
       quoteVerified: input.category === 'missing' ? false : input.quoteVerified,
       completed: input.reviewed ? input.completed : false,
       clientConfirmed: 'not_sent',
+      ...(cleanChecks !== undefined ? { checks: cleanChecks } : {}),
     };
     const err = validateRequirementInput(normalized);
     if (err) throw new Error(err);
@@ -953,15 +968,34 @@ export class FirestoreBriefReadyStore implements IBriefReadyStore {
     const path = `projects/${projectId}/requirements/${id}`;
     const now = new Date().toISOString();
 
+    const docPayload: Record<string, unknown> = {
+      id,
+      projectId,
+      ownerId: this.ownerId,
+      title: normalized.title,
+      description: normalized.description,
+      category: normalized.category,
+      sourceId: normalized.sourceId,
+      location: normalized.location,
+      quote: normalized.quote,
+      quoteVerified: normalized.quoteVerified,
+      decisionNeeded: normalized.decisionNeeded,
+      questionForClient: normalized.questionForClient,
+      sectionId: normalized.sectionId,
+      assigneeId: normalized.assigneeId,
+      origin: normalized.origin,
+      reviewed: normalized.reviewed,
+      completed: normalized.completed,
+      clientConfirmed: normalized.clientConfirmed,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    if (cleanChecks !== undefined) {
+      docPayload.checks = cleanChecks;
+    }
+
     try {
-      await setDoc(doc(firestore, path), {
-        id,
-        projectId,
-        ownerId: this.ownerId,
-        ...normalized,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
+      await setDoc(doc(firestore, path), docPayload);
       await this.syncProjectCounts(projectId);
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, path);
@@ -992,6 +1026,10 @@ export class FirestoreBriefReadyStore implements IBriefReadyStore {
       normalized.sourceId = null;
       normalized.location = null;
       normalized.quoteVerified = false;
+    }
+    if (normalized.checks !== undefined) {
+      normalized.checks =
+        normalized.checks === null ? null : sanitizeRequirementChecks(normalized.checks);
     }
 
     const err = validateRequirementInput(normalized);
@@ -1295,6 +1333,12 @@ export class InMemoryBriefReadyStore implements IBriefReadyStore {
   }
 
   async addRequirement(projectId: string, input: CreateRequirementInput): Promise<Requirement> {
+    const cleanChecks =
+      input.checks === undefined
+        ? undefined
+        : input.checks === null
+          ? null
+          : sanitizeRequirementChecks(input.checks);
     const normalized: CreateRequirementInput = {
       ...input,
       title: input.title.trim(),
@@ -1305,6 +1349,7 @@ export class InMemoryBriefReadyStore implements IBriefReadyStore {
       quoteVerified: input.category === 'missing' ? false : input.quoteVerified,
       completed: input.reviewed ? input.completed : false,
       clientConfirmed: 'not_sent',
+      ...(cleanChecks !== undefined ? { checks: cleanChecks } : {}),
     };
     const err = validateRequirementInput(normalized);
     if (err) throw new Error(err);
@@ -1335,6 +1380,10 @@ export class InMemoryBriefReadyStore implements IBriefReadyStore {
       normalized.sourceId = null;
       normalized.location = null;
       normalized.quoteVerified = false;
+    }
+    if (normalized.checks !== undefined) {
+      normalized.checks =
+        normalized.checks === null ? null : sanitizeRequirementChecks(normalized.checks);
     }
     const err = validateRequirementInput(normalized);
     if (err) throw new Error(err);

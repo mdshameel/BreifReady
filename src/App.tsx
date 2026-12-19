@@ -75,12 +75,26 @@ function initialAnalysisState(bundle: ProjectBundle | null): AnalysisRunState {
         )
     )
   );
+  const hasActiveChecks = bundle.requirements.some(
+    (r) =>
+      r.checks &&
+      (r.checks.explicit !== 'unavailable' ||
+        r.checks.placement !== 'unavailable' ||
+        r.checks.vague !== null)
+  );
+  const hasAnyChecksField = bundle.requirements.some((r) => r.checks != null);
+
   return {
     status: attention > 0 ? 'needs_attention' : 'completed',
     attentionCount: attention,
     errorMessage: null,
     lastAnalyzedAt: bundle.project.updatedAt,
     analyzedSourceIds: citedReadyIds,
+    ...(hasActiveChecks
+      ? { checksStatus: 'done' as const }
+      : hasAnyChecksField
+        ? { checksStatus: 'unavailable' as const }
+        : {}),
   };
 }
 
@@ -792,6 +806,7 @@ function AppShell() {
           sections: bundle.sections,
           summary: response.summary,
           analyzedSourceIds: readySourceIds,
+          checksStatus: response.checksStatus,
         });
         setPendingMergePlan(plan);
         setAnalysisState((prev) => ({
@@ -829,6 +844,7 @@ function AppShell() {
         errorMessage: null,
         lastAnalyzedAt: new Date().toISOString(),
         analyzedSourceIds: readySourceIds,
+        checksStatus: response.checksStatus,
       });
       setActiveStep('analysis');
     } catch (err) {
@@ -872,13 +888,18 @@ function AppShell() {
       syncBundleProjectInList(nextBundle);
 
       const attention = computeAttentionCount(finalReqs);
-      setAnalysisState({
+      setAnalysisState((prev) => ({
         status: attention > 0 ? 'needs_attention' : 'completed',
         attentionCount: attention,
         errorMessage: null,
         lastAnalyzedAt: new Date().toISOString(),
         analyzedSourceIds: pendingMergePlan.analyzedSourceIds,
-      });
+        ...(pendingMergePlan.checksStatus !== undefined
+          ? { checksStatus: pendingMergePlan.checksStatus }
+          : prev.checksStatus !== undefined
+            ? { checksStatus: prev.checksStatus }
+            : {}),
+      }));
       setPendingMergePlan(null);
       setActiveStep('analysis');
     } catch (err) {
@@ -1101,6 +1122,7 @@ function AppShell() {
                   sections={bundle.sections}
                   requirements={bundle.requirements}
                   members={teamMembers}
+                  checksStatus={analysisState.checksStatus}
                   onAddRequirement={handleAddRequirement}
                   onUpdateRequirement={handleUpdateRequirement}
                   onDeleteRequirement={handleDeleteRequirement}

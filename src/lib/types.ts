@@ -28,6 +28,16 @@ export type AppRoute = 'dashboard' | 'project' | 'team' | 'settings';
 export type SectionsSubView = 'board' | 'checklist';
 
 export type AnalysisStatus = 'idle' | 'analyzing' | 'completed' | 'needs_attention' | 'failed';
+export type ChecksRunStatus = 'done' | 'unavailable';
+
+export type ExplicitCheckStatus = 'pass' | 'weak' | 'fail' | 'unavailable';
+export type PlacementCheckStatus = 'suggested' | 'uncertain' | 'unavailable';
+
+export interface RequirementChecks {
+  explicit: ExplicitCheckStatus;
+  vague: boolean | null;
+  placement: PlacementCheckStatus;
+}
 
 export interface AnalysisRunState {
   status: AnalysisStatus;
@@ -35,6 +45,7 @@ export interface AnalysisRunState {
   errorMessage: string | null;
   lastAnalyzedAt: string | null;
   analyzedSourceIds: string[];
+  checksStatus?: ChecksRunStatus;
 }
 
 export interface SourceMeta {
@@ -87,6 +98,7 @@ export interface Requirement {
   reviewed: boolean;
   completed: boolean;
   clientConfirmed: ClientConfirmationStatus;
+  checks?: RequirementChecks | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -413,6 +425,7 @@ export interface CreateRequirementInput {
   reviewed: boolean;
   completed: boolean;
   clientConfirmed: ClientConfirmationStatus;
+  checks?: RequirementChecks | null;
 }
 
 export type UpdateRequirementInput = Partial<
@@ -431,5 +444,6 @@ export type UpdateRequirementInput = Partial<
     | 'assigneeId'
     | 'reviewed'
     | 'completed'
+    | 'checks'
   >
 >;

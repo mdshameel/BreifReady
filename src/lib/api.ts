@@ -1,4 +1,9 @@
-import type { RequirementCategory, Source } from './types';
+import type {
+  ChecksRunStatus,
+  RequirementCategory,
+  RequirementChecks,
+  Source,
+} from './types';
 
 export const MAX_INGEST_BYTES = 20 * 1024 * 1024; // 20 MB prototype limit
 
@@ -45,6 +50,7 @@ export interface VerifiedRequirementDraft {
   decisionNeeded: string | null;
   questionForClient: string | null;
   suggestedSection: string | null;
+  checks?: RequirementChecks | null;
 }
 
 export interface AnalyzeSummary {
@@ -60,6 +66,7 @@ export interface AnalyzeResponse {
   requirements: VerifiedRequirementDraft[];
   summary: AnalyzeSummary;
   model: string;
+  checksStatus: ChecksRunStatus;
 }
 
 interface AnalyzeStartResponse {
@@ -69,6 +76,7 @@ interface AnalyzeStartResponse {
   requirements?: VerifiedRequirementDraft[];
   summary?: AnalyzeSummary;
   model?: string;
+  checksStatus?: ChecksRunStatus;
   error?: string;
   code?: string;
 }
@@ -80,6 +88,7 @@ interface AnalyzeJobPollResponse {
   requirements?: VerifiedRequirementDraft[];
   summary?: AnalyzeSummary;
   model?: string;
+  checksStatus?: ChecksRunStatus;
   error?: string;
   code?: string;
 }
@@ -213,16 +222,24 @@ export async function ingestAudioFile(file: File): Promise<AudioIngestResponse> 
     throw new Error(`"${file.name}" exceeds the 20 MB maximum file size.`);
   }
   const base64Data = await fileToBase64(file);
+  const rawType = (file.type || '').toLowerCase().split(';')[0].trim();
+  const lowerName = file.name.toLowerCase();
   const inferredMime =
-    file.type ||
-    (file.name.toLowerCase().endsWith('.m4a')
+    rawType ||
+    (lowerName.endsWith('.webm')
+      ? 'audio/webm'
+      : lowerName.endsWith('.m4a')
       ? 'audio/mp4'
-      : file.name.toLowerCase().endsWith('.mp3')
+      : lowerName.endsWith('.mp3')
       ? 'audio/mpeg'
-      : file.name.toLowerCase().endsWith('.wav')
+      : lowerName.endsWith('.wav')
       ? 'audio/wav'
-      : file.name.toLowerCase().endsWith('.ogg')
+      : lowerName.endsWith('.ogg')
       ? 'audio/ogg'
+      : lowerName.endsWith('.aac')
+      ? 'audio/aac'
+      : lowerName.endsWith('.flac')
+      ? 'audio/flac'
       : 'audio/mpeg');
 
   return apiFetchJson<AudioIngestResponse>('/api/ingest/audio', {
@@ -269,6 +286,7 @@ export async function analyzeProjectSources(params: {
       requirements: start.requirements,
       summary: start.summary,
       model: start.model,
+      checksStatus: start.checksStatus ?? 'unavailable',
     };
   }
 
@@ -294,6 +312,7 @@ export async function analyzeProjectSources(params: {
         requirements: poll.requirements,
         summary: poll.summary,
         model: poll.model,
+        checksStatus: poll.checksStatus ?? 'unavailable',
       };
     }
 

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -11,9 +11,11 @@ import {
   Info,
   Loader2,
   MessageSquareText,
+  Mic,
   RefreshCw,
   ScrollText,
   Sparkles,
+  Square,
   Trash2,
 } from 'lucide-react';
 import { AnalysisStatusBadge, SourceStatusBadge } from '../components/StatusBadges';
@@ -85,6 +87,8 @@ const INPUT_MODES: { id: SourceType; label: string; icon: React.ReactNode; hint:
 
 const ACCEPTED_AUDIO_EXTENSIONS = ['.mp3', '.m4a', '.wav', '.ogg', '.webm', '.aac', '.flac'];
 const ACCEPTED_FILE_EXTENSIONS = ['.pdf', '.txt', '.md', '.csv'];
+const MAX_AUDIO_DURATION_SECONDS = 30 * 60; // 30 minutes max for diarization + timestamps
+const RECORDING_AUTO_STOP_BYTES = MAX_INGEST_BYTES - 128 * 1024;
 
 function sourceIcon(type: SourceType) {
   switch (type) {
@@ -105,6 +109,46 @@ function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function formatDurationClock(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
+
+function formatRecordingFileName(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const datePart = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  const timePart = `${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
+  return `Recording ${datePart} ${timePart}.webm`;
+}
+
+function readBrowserAudioDuration(file: File): Promise<number | null> {
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') {
+    return Promise.resolve(null);
+  }
+  return new Promise((resolve) => {
+    const objectUrl = URL.createObjectURL(file);
+    const audio = new Audio();
+    let settled = false;
+    const finish = (val: number | null) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      audio.src = '';
+      URL.revokeObjectURL(objectUrl);
+      resolve(val);
+    };
+    const timer = window.setTimeout(() => finish(null), 1200);
+    audio.preload = 'metadata';
+    audio.onloadedmetadata = () => {
+      finish(Number.isFinite(audio.duration) ? audio.duration : null);
+    };
+    audio.onerror = () => finish(null);
+    audio.src = objectUrl;
+  });
 }
 
 function hasExtension(fileName: string, allowed: string[]): boolean {
@@ -144,9 +188,48 @@ export const SourcesPage: React.FC<SourcesPageProps> = ({
   const [driveNeedsReconnect, setDriveNeedsReconnect] = useState(false);
   const [driveReconnecting, setDriveReconnecting] = useState(false);
 
+  // Audio recording state (MediaRecorder: idle -> recording -> uploading -> idle)
+  const [recorderState, setRecorderState] = useState<'idle' | 'recording' | 'uploading'>('idle');
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [recordNotice, setRecordNotice] = useState<string | null>(null);
+  const [recordError, setRecordError] = useState<string | null>(null);
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   // Retain raw File objects in memory for independent retry without re-picking
   const fileCacheRef = useRef<Map<string, File>>(new Map());
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+  const recordChunksRef = useRef<Blob[]>([]);
+  const recordBytesRef = useRef(0);
+  const recordTimerRef = useRef<number | null>(null);
+  const recordStartMsRef = useRef(0);
+  const discardRecordingRef = useRef(false);
+
+  const cleanupRecorderResources = () => {
+    if (recordTimerRef.current !== null) {
+      window.clearInterval(recordTimerRef.current);
+      recordTimerRef.current = null;
+    }
+    if (mediaStreamRef.current) {
+      mediaStreamRef.current.getTracks().forEach((track) => track.stop());
+      mediaStreamRef.current = null;
+    }
+    mediaRecorderRef.current = null;
+  };
+
+  useEffect(() => {
+    return () => {
+      discardRecordingRef.current = true;
+      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+        try {
+          mediaRecorderRef.current.stop();
+        } catch {
+          // Ignore errors when tearing down during unmount
+        }
+      }
+      cleanupRecorderResources();
+    };
+  }, []);
 
   const allSourcesReady = sources.length > 0 && sources.every((s) => s.status === 'ready');
   const isAnalyzing = analysisState.status === 'analyzing';
@@ -169,10 +252,25 @@ export const SourcesPage: React.FC<SourcesPageProps> = ({
     setDriveNotice(null);
     setDriveError(null);
     setDriveNeedsReconnect(false);
+    setRecordNotice(null);
+    setRecordError(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const handleModeSwitch = (mode: SourceType) => {
+    if (recorderState === 'recording') {
+      discardRecordingRef.current = true;
+      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+        try {
+          mediaRecorderRef.current.stop();
+        } catch {
+          // Ignore errors on tab switch teardown
+        }
+      }
+      cleanupRecorderResources();
+      setRecorderState('idle');
+      setRecordingSeconds(0);
+    }
     setActiveMode(mode);
     resetForm();
   };
@@ -209,6 +307,18 @@ export const SourcesPage: React.FC<SourcesPageProps> = ({
       return;
     }
 
+    if (activeMode === 'audio') {
+      const audioDuration = await readBrowserAudioDuration(file);
+      if (audioDuration !== null && audioDuration > MAX_AUDIO_DURATION_SECONDS) {
+        setError(
+          `"${file.name}" (${formatDurationClock(audioDuration)}) exceeds the 30-minute maximum duration for speaker diarization and timestamps.`
+        );
+        setSelectedFile(null);
+        if (fileInputRef.current) fileInputRef.current.value = '';
+        return;
+      }
+    }
+
     setSelectedFile(file);
     if (!title.trim()) {
       setTitle(file.name);
@@ -227,6 +337,194 @@ export const SourcesPage: React.FC<SourcesPageProps> = ({
       } catch {
         setError(`Could not read text from "${file.name}".`);
       }
+    }
+  };
+
+  const stopRecording = () => {
+    const recorder = mediaRecorderRef.current;
+    if (recorder && recorder.state !== 'inactive') {
+      try {
+        recorder.stop();
+      } catch {
+        cleanupRecorderResources();
+        setRecorderState('idle');
+      }
+    } else {
+      cleanupRecorderResources();
+      setRecorderState('idle');
+    }
+  };
+
+  const handleStartRecording = async () => {
+    if (recorderState !== 'idle') return;
+    setError(null);
+    setRecordError(null);
+    setRecordNotice(null);
+
+    if (
+      typeof navigator === 'undefined' ||
+      !navigator.mediaDevices?.getUserMedia ||
+      typeof MediaRecorder === 'undefined'
+    ) {
+      setRecordError('Audio recording is not supported in this browser. Upload an audio file instead.');
+      return;
+    }
+
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (err) {
+      const errName = err instanceof DOMException ? err.name : '';
+      if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+        setRecordError(
+          'Microphone permission was denied. Allow microphone access in your browser settings and try again.'
+        );
+      } else if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+        setRecordError('No microphone was found on this device.');
+      } else if (errName === 'NotReadableError' || errName === 'TrackStartError') {
+        setRecordError('Microphone is currently in use by another application.');
+      } else {
+        setRecordError(
+          err instanceof Error ? err.message : 'Could not access your microphone.'
+        );
+      }
+      return;
+    }
+
+    try {
+      const preferredMime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+        ? 'audio/webm;codecs=opus'
+        : MediaRecorder.isTypeSupported('audio/webm')
+        ? 'audio/webm'
+        : undefined;
+
+      const recorder = preferredMime
+        ? new MediaRecorder(stream, { mimeType: preferredMime })
+        : new MediaRecorder(stream);
+
+      mediaStreamRef.current = stream;
+      mediaRecorderRef.current = recorder;
+      recordChunksRef.current = [];
+      recordBytesRef.current = 0;
+      discardRecordingRef.current = false;
+      recordStartMsRef.current = Date.now();
+      setRecordingSeconds(0);
+      setRecorderState('recording');
+
+      let autoStopped = false;
+
+      recorder.ondataavailable = (ev: BlobEvent) => {
+        if (!ev.data || ev.data.size === 0) return;
+        const nextBytes = recordBytesRef.current + ev.data.size;
+        if (nextBytes <= MAX_INGEST_BYTES) {
+          recordChunksRef.current.push(ev.data);
+          recordBytesRef.current = nextBytes;
+        }
+        if (!autoStopped && nextBytes >= RECORDING_AUTO_STOP_BYTES) {
+          autoStopped = true;
+          setRecordNotice('Recording reached the 20 MB limit and stopped automatically.');
+          stopRecording();
+        }
+      };
+
+      recorder.onerror = () => {
+        discardRecordingRef.current = true;
+        cleanupRecorderResources();
+        setRecorderState('idle');
+        setRecordingSeconds(0);
+        setRecordError('Audio recording failed unexpectedly. Please try again.');
+      };
+
+      recorder.onstop = () => {
+        const elapsedSecs = Math.max(
+          1,
+          Math.round((Date.now() - recordStartMsRef.current) / 1000)
+        );
+        const chunks = [...recordChunksRef.current];
+        recordChunksRef.current = [];
+        recordBytesRef.current = 0;
+        cleanupRecorderResources();
+
+        if (discardRecordingRef.current) {
+          discardRecordingRef.current = false;
+          setRecorderState('idle');
+          setRecordingSeconds(0);
+          return;
+        }
+
+        const blob = new Blob(chunks, { type: 'audio/webm' });
+        if (blob.size === 0) {
+          setRecorderState('idle');
+          setRecordingSeconds(0);
+          setRecordError('Recorded audio was empty. Try recording a slightly longer clip.');
+          return;
+        }
+        if (blob.size > MAX_INGEST_BYTES) {
+          setRecorderState('idle');
+          setRecordingSeconds(0);
+          setRecordError('Recording exceeded the 20 MB maximum file size limit.');
+          return;
+        }
+
+        const recordingFile = new File([blob], formatRecordingFileName(new Date()), {
+          type: 'audio/webm',
+        });
+
+        setRecorderState('uploading');
+        void (async () => {
+          try {
+            const input: CreateSourceInput = {
+              type: 'audio',
+              name: recordingFile.name,
+              status: 'uploaded',
+              text: '',
+              meta: {
+                fileName: recordingFile.name,
+                fileSize: formatBytes(recordingFile.size),
+                duration: formatDurationClock(elapsedSecs),
+                sourceLabel: 'Audio',
+                errorMessage: null,
+              },
+            };
+            const validationErr = validateSourceInput(input);
+            if (validationErr) {
+              setRecordError(validationErr);
+              return;
+            }
+            const created = await onAddSource(input);
+            if (created) {
+              fileCacheRef.current.set(created.id, recordingFile);
+              await runGeminiIngest(created, recordingFile);
+            }
+          } catch (err) {
+            setRecordError(
+              err instanceof Error ? err.message : 'Could not save audio recording.'
+            );
+          } finally {
+            setRecorderState('idle');
+            setRecordingSeconds(0);
+          }
+        })();
+      };
+
+      recordTimerRef.current = window.setInterval(() => {
+        const secs = Math.floor((Date.now() - recordStartMsRef.current) / 1000);
+        setRecordingSeconds(secs);
+        if (!autoStopped && secs >= MAX_AUDIO_DURATION_SECONDS) {
+          autoStopped = true;
+          setRecordNotice('Recording reached the 30-minute limit and stopped automatically.');
+          stopRecording();
+        }
+      }, 500);
+
+      recorder.start(1000);
+    } catch (err) {
+      stream.getTracks().forEach((track) => track.stop());
+      cleanupRecorderResources();
+      setRecorderState('idle');
+      setRecordError(
+        err instanceof Error ? err.message : 'Could not start audio recording.'
+      );
     }
   };
 
@@ -655,19 +953,13 @@ export const SourcesPage: React.FC<SourcesPageProps> = ({
                   )}
                 </div>
 
-                {/* File / Audio Upload Dropzone (+ Google Drive import beside local upload in Files mode) */}
+                {/* File / Audio Upload Dropzone (+ Google Drive in Files mode, Record button in Audio mode) */}
                 {(activeMode === 'file' || activeMode === 'audio') && (
                   <div className="space-y-3">
-                    <div
-                      className={
-                        activeMode === 'file' ? 'grid grid-cols-12 gap-3 items-stretch' : ''
-                      }
-                    >
+                    <div className="grid grid-cols-12 gap-3 items-stretch">
                       <div
                         onClick={() => fileInputRef.current?.click()}
-                        className={`${
-                          activeMode === 'file' ? 'col-span-7' : ''
-                        } border-2 border-dashed border-outline-strong/80 hover:border-primary/60 rounded-lg p-6 text-center bg-background/60 cursor-pointer transition-colors flex flex-col items-center justify-center`}
+                        className="col-span-7 border-2 border-dashed border-outline-strong/80 hover:border-primary/60 rounded-lg p-6 text-center bg-background/60 cursor-pointer transition-colors flex flex-col items-center justify-center"
                       >
                         <input
                           ref={fileInputRef}
@@ -737,6 +1029,65 @@ export const SourcesPage: React.FC<SourcesPageProps> = ({
                           )}
                         </div>
                       )}
+
+                      {activeMode === 'audio' && (
+                        <div className="col-span-5 rounded-lg border border-outline bg-surface-secondary/45 p-5 flex flex-col items-center justify-center text-center gap-2.5">
+                          <div
+                            className={`w-10 h-10 rounded-md bg-surface border flex items-center justify-center ${
+                              recorderState === 'recording'
+                                ? 'border-error/40 text-error'
+                                : 'border-outline text-primary'
+                            }`}
+                          >
+                            <Mic className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <p className="text-title-md text-on-surface">
+                              {recorderState === 'recording'
+                                ? `Recording · ${formatDurationClock(recordingSeconds)}`
+                                : recorderState === 'uploading'
+                                ? 'Uploading recording'
+                                : 'Record voice note'}
+                            </p>
+                            <p className="text-label-sm text-secondary-text mt-0.5">
+                              {recorderState === 'recording'
+                                ? 'Auto-stops at 30:00 or 20 MB'
+                                : recorderState === 'uploading'
+                                ? 'Sending audio to Gemini Transcribe…'
+                                : 'Microphone · Max 30 min / 20 MB'}
+                            </p>
+                          </div>
+                          {recorderState === 'recording' ? (
+                            <button
+                              type="button"
+                              onClick={stopRecording}
+                              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-error text-on-primary text-label-md hover:bg-error/90 transition-colors cursor-pointer"
+                            >
+                              <Square className="w-3.5 h-3.5 fill-current" />
+                              <span>Stop</span>
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              disabled={recorderState === 'uploading'}
+                              onClick={() => void handleStartRecording()}
+                              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-surface border border-outline-strong text-label-md text-on-surface hover:bg-surface-secondary transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                              {recorderState === 'uploading' ? (
+                                <>
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
+                                  <span>Uploading…</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Mic className="w-3.5 h-3.5 text-primary" />
+                                  <span>Record</span>
+                                </>
+                              )}
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     {activeMode === 'file' && driveNotice && (
@@ -763,6 +1114,20 @@ export const SourcesPage: React.FC<SourcesPageProps> = ({
                             <span>Reconnect Drive</span>
                           </button>
                         )}
+                      </div>
+                    )}
+
+                    {activeMode === 'audio' && recordNotice && (
+                      <div className="flex items-center gap-2 p-2.5 rounded-md bg-surface-secondary/70 border border-outline text-label-md text-on-surface-secondary">
+                        <Info className="w-4 h-4 text-primary shrink-0" />
+                        <span>{recordNotice}</span>
+                      </div>
+                    )}
+
+                    {activeMode === 'audio' && recordError && (
+                      <div className="flex items-start gap-2 p-3 rounded-md bg-error-bg border border-error/25 text-on-error-bg text-body-sm">
+                        <AlertCircle className="w-4 h-4 text-error shrink-0 mt-0.5" />
+                        <span>{recordError}</span>
                       </div>
                     )}
 

@@ -12,12 +12,16 @@ import {
 } from 'lucide-react';
 import { RequirementModal } from '../components/RequirementModal';
 import {
+  AUTOMATED_NOT_STATED_TEXT,
   CategoryBadge,
   ClientConfirmationBadge,
+  ExtraChecksLabel,
   GeminiSuggestionLabel,
   QuoteUnverifiedBadge,
+  RequirementCheckBadges,
 } from '../components/StatusBadges';
 import type {
+  ChecksRunStatus,
   CreateRequirementInput,
   Project,
   Requirement,
@@ -34,6 +38,7 @@ interface AnalysisPageProps {
   sections: Section[];
   requirements: Requirement[];
   members?: StudioMember[];
+  checksStatus?: ChecksRunStatus;
   onAddRequirement: (input: CreateRequirementInput) => Promise<void>;
   onUpdateRequirement: (requirementId: string, patch: UpdateRequirementInput) => Promise<void>;
   onDeleteRequirement: (requirementId: string) => Promise<void>;
@@ -156,6 +161,7 @@ export const AnalysisPage: React.FC<AnalysisPageProps> = ({
   sections,
   requirements,
   members = [],
+  checksStatus,
   onAddRequirement,
   onUpdateRequirement,
   onDeleteRequirement,
@@ -305,6 +311,7 @@ export const AnalysisPage: React.FC<AnalysisPageProps> = ({
         </div>
 
         <div className="flex items-center gap-4">
+          <ExtraChecksLabel checksStatus={checksStatus} />
           <span className="text-label-md text-secondary-text">
             {reviewedCount} of {requirements.length} reviewed
           </span>
@@ -520,6 +527,10 @@ export const AnalysisPage: React.FC<AnalysisPageProps> = ({
                                   (req.origin === 'ai' || Boolean(req.quote)) && (
                                     <QuoteUnverifiedBadge />
                                   )}
+                                <RequirementCheckBadges
+                                  checks={req.checks}
+                                  decisionNeeded={req.decisionNeeded}
+                                />
                                 {req.category !== 'missing' && req.location ? (
                                   <span className="px-2 py-0.5 rounded-sm bg-surface-secondary text-on-surface-secondary text-label-sm">
                                     {req.location}
@@ -529,7 +540,14 @@ export const AnalysisPage: React.FC<AnalysisPageProps> = ({
                                     No source quote
                                   </span>
                                 ) : null}
-                                <span className="px-2 py-0.5 rounded-sm bg-surface-secondary/70 border border-outline text-secondary-text text-label-sm">
+                                <span
+                                  title={
+                                    !req.sectionId && req.checks?.placement === 'uncertain'
+                                      ? 'Automated section sorting was uncertain — left Unassigned for human review.'
+                                      : undefined
+                                  }
+                                  className="px-2 py-0.5 rounded-sm bg-surface-secondary/70 border border-outline text-secondary-text text-label-sm"
+                                >
                                   {sectionName}
                                 </span>
                                 {req.origin === 'manual' && (
@@ -589,8 +607,9 @@ export const AnalysisPage: React.FC<AnalysisPageProps> = ({
                             {/* Decision needed / Gemini suggestion (explicitly labelled as suggestion) */}
                             {req.decisionNeeded && (
                               <div className="mt-3">
-                                {req.origin === 'ai' ||
-                                /^gemini suggestion:/i.test(req.decisionNeeded) ? (
+                                {req.decisionNeeded !== AUTOMATED_NOT_STATED_TEXT &&
+                                (req.origin === 'ai' ||
+                                  /^gemini suggestion:/i.test(req.decisionNeeded)) ? (
                                   <GeminiSuggestionLabel text={req.decisionNeeded} />
                                 ) : (
                                   <div className="rounded-md bg-surface-secondary/70 border border-outline px-3 py-2 text-body-sm text-on-surface-secondary">

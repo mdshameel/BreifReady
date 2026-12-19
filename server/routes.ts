@@ -14,6 +14,7 @@ import {
   sanitizeSnippet,
   type AnalyzeProjectResult,
 } from './gemini.ts';
+import { verifyWithDecisions, type DecisionsCheckStatus } from './decisions.ts';
 import type { AnalyzeSourceInput } from './verifyQuotes.ts';
 
 export function logApiFailure(route: string, status: number, upstream?: string): void {
@@ -27,7 +28,7 @@ interface AnalysisJobRecord {
   id: string;
   status: 'running' | 'completed' | 'failed';
   createdAt: number;
-  result?: AnalyzeProjectResult;
+  result?: AnalyzeProjectResult & { checksStatus: DecisionsCheckStatus };
   error?: string;
   code?: string;
 }
@@ -227,28 +228,50 @@ export function createApiRouter(): Router {
     };
     analysisJobs.set(jobId, record);
 
-    // Run Gemini analysis asynchronously so HTTP responds immediately and avoids 30s gateway timeouts
-    void analyzeSourcesWithGemini({
-      projectName: projectName || 'Untitled Project',
-      clientName: clientName || 'Client',
-      sources: readySources,
-      sectionNames: Array.isArray(sectionNames) ? sectionNames : [],
-    })
-      .then((result) => {
-        record.status = 'completed';
-        record.result = result;
-      })
-      .catch((err) => {
-        const mapped = mapGeminiError(err);
-        logApiFailure(
-          `/api/analyze (job ${jobId})`,
-          mapped.status,
-          mapped.upstreamSnippet || mapped.message
-        );
-        record.status = 'failed';
-        record.code = mapped.code;
-        record.error = mapped.message;
+    const cleanSectionNames = Array.isArray(sectionNames) ? sectionNames : [];
+
+    // Run Gemini analysis + Decisions verification pass asynchronously so HTTP responds immediately
+    void (async () => {
+      const baseResult = await analyzeSourcesWithGemini({
+        projectName: projectName || 'Untitled Project',
+        clientName: clientName || 'Client',
+        sources: readySources,
+        sectionNames: cleanSectionNames,
       });
+
+      const decisionsResult = await verifyWithDecisions({
+        requirements: baseResult.requirements,
+        sources: readySources,
+        sectionNames: cleanSectionNames,
+      });
+
+      const finalRequirements = decisionsResult.requirements;
+      record.status = 'completed';
+      record.result = {
+        requirements: finalRequirements,
+        summary: {
+          ...baseResult.summary,
+          total: finalRequirements.length,
+          confirmed: finalRequirements.filter((r) => r.category === 'confirmed').length,
+          unclear: finalRequirements.filter((r) => r.category === 'unclear').length,
+          missing: finalRequirements.filter((r) => r.category === 'missing').length,
+          downgradedCount:
+            baseResult.summary.downgradedCount + decisionsResult.downgradedCount,
+        },
+        model: baseResult.model,
+        checksStatus: decisionsResult.checksStatus,
+      };
+    })().catch((err) => {
+      const mapped = mapGeminiError(err);
+      logApiFailure(
+        `/api/analyze (job ${jobId})`,
+        mapped.status,
+        mapped.upstreamSnippet || mapped.message
+      );
+      record.status = 'failed';
+      record.code = mapped.code;
+      record.error = mapped.message;
+    });
 
     res.status(202).json({
       ok: true,

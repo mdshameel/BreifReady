@@ -139,6 +139,10 @@
         "reviewed": { "type": "boolean" },
         "completed": { "type": "boolean" },
         "clientConfirmed": { "type": "string", "enum": ["not_sent", "awaiting", "confirmed"] },
+        "checks": {
+          "type": "object",
+          "description": "Optional automated verification flags from the Decisions pass (explicit, vague, placement)."
+        },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },

@@ -21,6 +21,7 @@ import {
   CategoryBadge,
   ClientConfirmationBadge,
   QuoteUnverifiedBadge,
+  RequirementCheckBadges,
 } from '../components/StatusBadges';
 import {
   getMemberById,
@@ -879,6 +880,10 @@ export const SectionsPage: React.FC<SectionsPageProps> = ({
                                           (req.origin === 'ai' || Boolean(req.quote)) && (
                                             <QuoteUnverifiedBadge />
                                           )}
+                                        <RequirementCheckBadges
+                                          checks={req.checks}
+                                          decisionNeeded={req.decisionNeeded}
+                                        />
                                         {isCompany && assignee && (
                                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-surface-secondary text-label-sm text-on-surface-secondary">
                                             {assignee.name}
@@ -1086,6 +1091,10 @@ const BoardRequirementCard: React.FC<BoardRequirementCardProps> = ({
           {req.category !== 'missing' &&
             !req.quoteVerified &&
             (req.origin === 'ai' || Boolean(req.quote)) && <QuoteUnverifiedBadge />}
+          <RequirementCheckBadges
+            checks={req.checks}
+            decisionNeeded={req.decisionNeeded}
+          />
         </div>
         <div className="flex items-center gap-1 text-secondary-text shrink-0">
           {isBusy && <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />}

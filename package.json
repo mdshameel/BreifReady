@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test server/verifyQuotes.test.ts server/gemini.test.ts src/lib/documentGenerator.test.ts src/lib/googleDrive.test.ts"
+    "test": "tsx --test server/verifyQuotes.test.ts server/gemini.test.ts server/decisions.test.ts src/lib/documentGenerator.test.ts src/lib/googleDrive.test.ts"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",

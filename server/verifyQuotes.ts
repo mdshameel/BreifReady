@@ -19,6 +19,12 @@ export interface RawAnalyzedRequirement {
   suggestedSection: string | null;
 }
 
+export interface RequirementChecksDraft {
+  explicit: 'pass' | 'weak' | 'fail' | 'unavailable';
+  vague: boolean | null;
+  placement: 'suggested' | 'uncertain' | 'unavailable';
+}
+
 export interface VerifiedRequirementDraft {
   title: string;
   description: string;
@@ -30,6 +36,7 @@ export interface VerifiedRequirementDraft {
   decisionNeeded: string | null;
   questionForClient: string | null;
   suggestedSection: string | null;
+  checks?: RequirementChecksDraft | null;
 }
 
 export interface VerificationSummary {

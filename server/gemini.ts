@@ -24,6 +24,12 @@ import {
  */
 export const GEMINI_MODEL = 'gemini-4-hydrogen';
 
+/** Dedicated pre-recorded audio transcription model (Interactions API on v1beta) */
+export const TRANSCRIBE_MODEL = 'gemini-3.5-transcribe';
+
+/** Speaker diarization + word timestamps are capped at 30 minutes (1800 seconds) */
+export const MAX_AUDIO_DURATION_SECONDS = 30 * 60;
+
 /** Prototype per-file upload limit: 20 MB */
 export const MAX_INGEST_BYTES = 20 * 1024 * 1024;
 
@@ -73,6 +79,8 @@ export function sanitizeSnippet(raw: string | undefined | null): string {
 
 let sharedClient: GoogleGenAI | null = null;
 let sharedClientKey: string | undefined;
+let audioClient: GoogleGenAI | null = null;
+let audioClientKey: string | undefined;
 
 export function isGeminiKeyPresent(): boolean {
   const key = process.env.GEMINI_API_KEY?.trim();
@@ -101,6 +109,35 @@ export function getGeminiClient(): GoogleGenAI {
     sharedClientKey = apiKey;
   }
   return sharedClient;
+}
+
+/**
+ * Dedicated module-scope v1beta client for gemini-3.5-transcribe (Interactions API).
+ * @google/genai >= 3.0.0 defaults to v1, where transcription endpoints return 404.
+ */
+export function getAudioGeminiClient(): GoogleGenAI {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    throw new GeminiApiError(
+      503,
+      'missing_key',
+      'Missing API key. Add GEMINI_API_KEY in Settings > Secrets.',
+      'GEMINI_API_KEY not set'
+    );
+  }
+  if (!audioClient || audioClientKey !== apiKey) {
+    audioClient = new GoogleGenAI({
+      apiKey,
+      apiVersion: 'v1beta',
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    });
+    audioClientKey = apiKey;
+  }
+  return audioClient;
 }
 
 /**
@@ -615,6 +652,24 @@ export interface AudioIngestResult {
   usedFilesApi: boolean;
 }
 
+export interface TranscribeWordInfo {
+  text: string;
+  start_offset?: string | number | null;
+  end_offset?: string | number | null;
+  speaker?: string | null;
+}
+
+export interface GroupedTranscriptSegment {
+  speaker: string;
+  timestamp: string;
+  startSeconds: number;
+  endSeconds: number;
+  text: string;
+}
+
+const MAX_WORDS_PER_SEGMENT = 30;
+const PAUSE_SPLIT_SECONDS = 2;
+
 const AUDIO_RESPONSE_SCHEMA: Schema = {
   type: Type.OBJECT,
   properties: {
@@ -658,31 +713,378 @@ function normalizeTimestamp(raw: string): string {
   return '0:00';
 }
 
-export async function ingestAudioWithGemini(
+/**
+ * Parses protobuf Duration strings returned by gemini-3.5-transcribe word_info annotations
+ * (e.g. "0s", "0.700s", "65.250s") as well as "ms" or "m:ss" / numeric fallbacks into seconds.
+ */
+export function parseOffsetSeconds(raw: string | number | undefined | null): number | null {
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw === 'number') {
+    return Number.isFinite(raw) && raw >= 0 ? raw : null;
+  }
+  const str = String(raw).trim();
+  if (!str) return null;
+
+  const msMatch = str.match(/^(-?\d+(?:\.\d+)?)ms$/i);
+  if (msMatch) {
+    const val = Number(msMatch[1]) / 1000;
+    return Number.isFinite(val) && val >= 0 ? val : null;
+  }
+
+  const secMatch = str.match(/^(-?\d+(?:\.\d+)?)s$/i);
+  if (secMatch) {
+    const val = Number(secMatch[1]);
+    return Number.isFinite(val) && val >= 0 ? val : null;
+  }
+
+  const hms = str.match(/^(\d+):(\d{2}):(\d{2}(?:\.\d+)?)$/);
+  if (hms) {
+    return Number(hms[1]) * 3600 + Number(hms[2]) * 60 + Number(hms[3]);
+  }
+
+  const ms = str.match(/^(\d+):(\d{2}(?:\.\d+)?)$/);
+  if (ms) {
+    return Number(ms[1]) * 60 + Number(ms[2]);
+  }
+
+  const num = Number(str);
+  return Number.isFinite(num) && num >= 0 ? num : null;
+}
+
+export function formatSecondsAsTimestamp(seconds: number): string {
+  const safe = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
+
+export function mapTranscribeSpeaker(
+  rawSpeaker: string | undefined | null,
+  options?: { hasZeroIndexed?: boolean; usesColon?: boolean }
+): string {
+  const cleaned = (rawSpeaker ?? '').trim();
+  if (!cleaned) return 'Speaker 1';
+
+  const colonMatch = cleaned.match(/^spk:(\d+)$/i);
+  if (colonMatch) {
+    const num = Number(colonMatch[1]);
+    const offset = options?.hasZeroIndexed || options?.usesColon !== false ? 1 : 0;
+    return `Speaker ${num + offset}`;
+  }
+
+  const underscoreMatch = cleaned.match(/^spk_(\d+)$/i);
+  if (underscoreMatch) {
+    const num = Number(underscoreMatch[1]);
+    const offset = options?.hasZeroIndexed ? 1 : 0;
+    return `Speaker ${Math.max(1, num + offset)}`;
+  }
+
+  return cleaned;
+}
+
+/**
+ * Extracts word_info annotations from an Interactions API response across steps/content blocks.
+ */
+export function extractWordInfoAnnotations(interaction: {
+  steps?: unknown;
+}): TranscribeWordInfo[] {
+  const words: TranscribeWordInfo[] = [];
+  if (!Array.isArray(interaction?.steps)) return words;
+
+  for (const step of interaction.steps) {
+    if (!step || typeof step !== 'object') continue;
+    const stepObj = step as { type?: unknown; content?: unknown };
+    if (stepObj.type && stepObj.type !== 'model_output') continue;
+    if (!Array.isArray(stepObj.content)) continue;
+
+    for (const block of stepObj.content) {
+      if (!block || typeof block !== 'object') continue;
+      const annotations = (block as { annotations?: unknown }).annotations;
+      if (!Array.isArray(annotations)) continue;
+
+      for (const ann of annotations) {
+        if (!ann || typeof ann !== 'object') continue;
+        const item = ann as {
+          type?: unknown;
+          text?: unknown;
+          start_offset?: string | number | null;
+          end_offset?: string | number | null;
+          speaker?: string | null;
+        };
+        if (item.type !== 'word_info') continue;
+        if (typeof item.text !== 'string' || item.text.trim().length === 0) continue;
+        words.push({
+          text: item.text.trim(),
+          start_offset: item.start_offset,
+          end_offset: item.end_offset,
+          speaker: item.speaker,
+        });
+      }
+    }
+  }
+
+  return words;
+}
+
+/**
+ * Groups word-level transcription annotations into readable lines:
+ *   [m:ss] Speaker 1: text
+ * Starts a new segment when:
+ *   - speaker changes
+ *   - pause between previous word end and next word start exceeds 2 seconds
+ *   - current segment reaches 30 words
+ */
+export function groupWordsIntoSegments(words: TranscribeWordInfo[]): GroupedTranscriptSegment[] {
+  const nonEmpty = words.filter((w) => typeof w.text === 'string' && w.text.trim().length > 0);
+  if (nonEmpty.length === 0) return [];
+
+  const hasZeroIndexed = nonEmpty.some((w) => /^spk[_:]0$/i.test((w.speaker ?? '').trim()));
+  const usesColon = nonEmpty.some((w) => /^spk:\d+$/i.test((w.speaker ?? '').trim()));
+  const speakerOpts = { hasZeroIndexed, usesColon };
+
+  const segments: Array<{
+    speaker: string;
+    startSeconds: number;
+    endSeconds: number;
+    words: string[];
+  }> = [];
+
+  for (const w of nonEmpty) {
+    const text = w.text.trim();
+    const speaker = mapTranscribeSpeaker(w.speaker, speakerOpts);
+    const prev = segments[segments.length - 1];
+
+    const parsedStart = parseOffsetSeconds(w.start_offset);
+    const wordStart = parsedStart ?? prev?.endSeconds ?? 0;
+    const parsedEnd = parseOffsetSeconds(w.end_offset);
+    const wordEnd = Math.max(wordStart, parsedEnd ?? wordStart);
+
+    if (!prev) {
+      segments.push({
+        speaker,
+        startSeconds: wordStart,
+        endSeconds: wordEnd,
+        words: [text],
+      });
+      continue;
+    }
+
+    const speakerChanged = speaker !== prev.speaker;
+    const pauseSeconds = wordStart - prev.endSeconds;
+    const pauseExceeded = pauseSeconds > PAUSE_SPLIT_SECONDS;
+    const wordLimitReached = prev.words.length >= MAX_WORDS_PER_SEGMENT;
+
+    if (speakerChanged || pauseExceeded || wordLimitReached) {
+      segments.push({
+        speaker,
+        startSeconds: wordStart,
+        endSeconds: wordEnd,
+        words: [text],
+      });
+    } else {
+      prev.words.push(text);
+      prev.endSeconds = Math.max(prev.endSeconds, wordEnd);
+    }
+  }
+
+  return segments.map((seg) => ({
+    speaker: seg.speaker,
+    timestamp: formatSecondsAsTimestamp(seg.startSeconds),
+    startSeconds: seg.startSeconds,
+    endSeconds: seg.endSeconds,
+    text: seg.words.join(' '),
+  }));
+}
+
+export function formatGroupedSegments(
+  segments: GroupedTranscriptSegment[],
+  usedFilesApi: boolean
+): AudioIngestResult {
+  const lines = segments.map((seg) => `[${seg.timestamp}] ${seg.speaker}: ${seg.text}`);
+  return {
+    text: lines.join('\n'),
+    segmentCount: segments.length,
+    lastTimestamp: segments.length > 0 ? segments[segments.length - 1].timestamp : null,
+    usedFilesApi,
+  };
+}
+
+/**
+ * Lightweight, non-fatal container header check for WAV, FLAC, and MP4/M4A duration.
+ * Returns duration in seconds when reliably parsed from headers, or null otherwise.
+ */
+export function estimateAudioDurationSeconds(buffer: Buffer, mimeType: string): number | null {
+  try {
+    const mime = mimeType.toLowerCase();
+    // WAV (RIFF....WAVE): scan fmt and data chunks
+    if (
+      (mime.includes('wav') || mime.includes('wave')) &&
+      buffer.length >= 44 &&
+      buffer.toString('ascii', 0, 4) === 'RIFF' &&
+      buffer.toString('ascii', 8, 12) === 'WAVE'
+    ) {
+      let byteRate = 0;
+      let dataBytes = 0;
+      let offset = 12;
+      while (offset + 8 <= buffer.length) {
+        const chunkId = buffer.toString('ascii', offset, offset + 4);
+        const chunkSize = buffer.readUInt32LE(offset + 4);
+        if (chunkId === 'fmt ' && offset + 24 <= buffer.length) {
+          byteRate = buffer.readUInt32LE(offset + 16);
+        } else if (chunkId === 'data') {
+          dataBytes = Math.min(chunkSize, buffer.length - (offset + 8));
+        }
+        if (byteRate > 0 && dataBytes > 0) {
+          return dataBytes / byteRate;
+        }
+        const nextOffset = offset + 8 + chunkSize + (chunkSize % 2);
+        if (nextOffset <= offset) break;
+        offset = nextOffset;
+      }
+      return null;
+    }
+
+    // FLAC: fLaC + STREAMINFO block (34 bytes minimum)
+    if (mime.includes('flac') && buffer.length >= 42 && buffer.toString('ascii', 0, 4) === 'fLaC') {
+      const sampleRate =
+        ((buffer[18] << 12) | (buffer[19] << 4) | (buffer[20] >> 4)) >>> 0;
+      const highBits = buffer[20] & 0x0f;
+      const lowBits = buffer.readUInt32BE(21);
+      const totalSamples = highBits * 2 ** 32 + lowBits;
+      if (sampleRate > 0 && totalSamples > 0) {
+        return totalSamples / sampleRate;
+      }
+      return null;
+    }
+
+    // MP4 / M4A: locate mvhd atom inside moov
+    if (mime.includes('mp4') || mime.includes('m4a')) {
+      const mvhdIdx = buffer.indexOf('mvhd', 0, 'ascii');
+      if (mvhdIdx >= 4 && mvhdIdx + 24 <= buffer.length) {
+        const version = buffer[mvhdIdx + 4];
+        if (version === 0 && mvhdIdx + 24 <= buffer.length) {
+          const timescale = buffer.readUInt32BE(mvhdIdx + 16);
+          const duration = buffer.readUInt32BE(mvhdIdx + 20);
+          if (timescale > 0 && duration > 0) {
+            return duration / timescale;
+          }
+        } else if (version === 1 && mvhdIdx + 36 <= buffer.length) {
+          const timescale = buffer.readUInt32BE(mvhdIdx + 24);
+          const durHigh = buffer.readUInt32BE(mvhdIdx + 28);
+          const durLow = buffer.readUInt32BE(mvhdIdx + 32);
+          const duration = durHigh * 2 ** 32 + durLow;
+          if (timescale > 0 && duration > 0) {
+            return duration / timescale;
+          }
+        }
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function isAudioDurationLimitError(err: unknown): boolean {
+  if (err instanceof GeminiApiError && err.code === 'audio_too_long') {
+    return true;
+  }
+  const msg = (err instanceof Error ? err.message : String(err ?? '')).toLowerCase();
+  return (
+    msg.includes('30 minute') ||
+    msg.includes('30-minute') ||
+    msg.includes('1800 second') ||
+    (msg.includes('diarization') && msg.includes('duration')) ||
+    (msg.includes('audio duration') && (msg.includes('exceed') || msg.includes('limit') || msg.includes('long')))
+  );
+}
+
+function buildAudioTooLongError(): GeminiApiError {
+  return new GeminiApiError(
+    400,
+    'audio_too_long',
+    'Audio exceeds the 30-minute maximum duration for speaker diarization and word timestamps. Split recordings longer than 30 minutes and upload separately.'
+  );
+}
+
+async function transcribeWithGemini35(
   buffer: Buffer,
-  mimeType: string,
+  normalizedMime: string,
   fileName: string
 ): Promise<AudioIngestResult> {
-  if (buffer.length === 0) {
-    throw new GeminiApiError(400, 'empty_file', 'Uploaded audio file is empty.');
-  }
-  if (buffer.length > MAX_INGEST_BYTES) {
-    throw new GeminiApiError(
-      400,
-      'file_too_large',
-      'Audio file exceeds the 20 MB maximum file size limit.'
-    );
+  const audioAi = getAudioGeminiClient();
+
+  const interaction = await runWithFilesApi(
+    audioAi,
+    buffer,
+    normalizedMime,
+    fileName,
+    async (fileUri, mime) =>
+      audioAi.interactions.create({
+        model: TRANSCRIBE_MODEL,
+        input: [
+          {
+            type: 'audio',
+            uri: fileUri,
+            mime_type: mime,
+          },
+        ],
+        generation_config: {
+          transcription_config: {
+            mode: {
+              type: 'verbatim',
+              diarization_mode: 'speaker',
+              timestamp_granularities: ['word'],
+            },
+          },
+        },
+        store: false,
+      })
+  );
+
+  if (interaction.status === 'failed' || (Array.isArray(interaction.errors) && interaction.errors.length > 0)) {
+    const errMsg = interaction.errors?.[0]?.message || 'Transcription interaction failed.';
+    if (isAudioDurationLimitError(new Error(errMsg))) {
+      throw buildAudioTooLongError();
+    }
+    throw new GeminiApiError(502, 'transcribe_failed', errMsg, errMsg);
   }
 
-  const normalizedMime = mimeType.toLowerCase().split(';')[0].trim();
-  if (!ALLOWED_AUDIO_MIMES.has(normalizedMime)) {
-    throw new GeminiApiError(
-      400,
-      'unsupported_format',
-      `Unsupported audio format "${mimeType}". Use MP3, M4A, WAV, OGG, WEBM, AAC, or FLAC.`
-    );
+  const words = extractWordInfoAnnotations(interaction);
+  if (words.length > 0) {
+    const segments = groupWordsIntoSegments(words);
+    const maxEndSeconds = segments.reduce((max, s) => Math.max(max, s.endSeconds), 0);
+    if (maxEndSeconds > MAX_AUDIO_DURATION_SECONDS) {
+      throw buildAudioTooLongError();
+    }
+    return formatGroupedSegments(segments, true);
   }
 
+  const fallbackText = (interaction.output_text ?? '').trim();
+  if (fallbackText) {
+    return {
+      text: `[0:00] Speaker 1: ${fallbackText}`,
+      segmentCount: 1,
+      lastTimestamp: '0:00',
+      usedFilesApi: true,
+    };
+  }
+
+  throw new GeminiApiError(
+    400,
+    'no_speech_transcribed',
+    'No speech could be transcribed from this audio file.'
+  );
+}
+
+/**
+ * Legacy generateContent audio transcription fallback used only if gemini-3.5-transcribe fails.
+ */
+export async function ingestAudioWithLegacyGenerateContent(
+  buffer: Buffer,
+  normalizedMime: string,
+  fileName: string
+): Promise<AudioIngestResult> {
   const ai = getGeminiClient();
   const prompt = `Transcribe this audio recording verbatim into chronological speaker segments.
 For each segment provide:
@@ -738,7 +1140,7 @@ For each segment provide:
 
   const lines = segments.map((seg) => {
     const ts = normalizeTimestamp(seg.timestamp);
-    const speaker = (seg.speaker ?? '').trim() || 'Speaker';
+    const speaker = (seg.speaker ?? '').trim() || 'Speaker 1';
     return `[${ts}] ${speaker}: ${seg.text.trim()}`;
   });
 
@@ -750,6 +1152,87 @@ For each segment provide:
     lastTimestamp,
     usedFilesApi: useFilesApi,
   };
+}
+
+export interface AudioIngestDependencies {
+  transcribePrimary?: (
+    buffer: Buffer,
+    normalizedMime: string,
+    fileName: string
+  ) => Promise<AudioIngestResult>;
+  transcribeFallback?: (
+    buffer: Buffer,
+    normalizedMime: string,
+    fileName: string
+  ) => Promise<AudioIngestResult>;
+}
+
+export async function runAudioIngestPipeline(
+  buffer: Buffer,
+  mimeType: string,
+  fileName: string,
+  deps: AudioIngestDependencies = {}
+): Promise<AudioIngestResult> {
+  if (buffer.length === 0) {
+    throw new GeminiApiError(400, 'empty_file', 'Uploaded audio file is empty.');
+  }
+  if (buffer.length > MAX_INGEST_BYTES) {
+    throw new GeminiApiError(
+      400,
+      'file_too_large',
+      'Audio file exceeds the 20 MB maximum file size limit.'
+    );
+  }
+
+  const normalizedMime = mimeType.toLowerCase().split(';')[0].trim();
+  if (!ALLOWED_AUDIO_MIMES.has(normalizedMime)) {
+    throw new GeminiApiError(
+      400,
+      'unsupported_format',
+      `Unsupported audio format "${mimeType}". Use MP3, M4A, WAV, OGG, WEBM, AAC, or FLAC.`
+    );
+  }
+
+  const estimatedDuration = estimateAudioDurationSeconds(buffer, normalizedMime);
+  if (estimatedDuration !== null && estimatedDuration > MAX_AUDIO_DURATION_SECONDS) {
+    throw buildAudioTooLongError();
+  }
+
+  const primary = deps.transcribePrimary ?? transcribeWithGemini35;
+  const fallback = deps.transcribeFallback ?? ingestAudioWithLegacyGenerateContent;
+
+  try {
+    return await primary(buffer, normalizedMime, fileName);
+  } catch (err) {
+    // Missing key, explicit no-speech on completed response, or >30-minute cap must fail fast
+    if (
+      err instanceof GeminiApiError &&
+      (err.code === 'missing_key' ||
+        err.code === 'audio_too_long' ||
+        err.code === 'no_speech_transcribed')
+    ) {
+      throw err;
+    }
+    if (isAudioDurationLimitError(err)) {
+      throw buildAudioTooLongError();
+    }
+
+    const snippet = sanitizeSnippet(err instanceof Error ? err.message : String(err));
+    console.warn(
+      `[Gemini Transcribe Fallback] model=${TRANSCRIBE_MODEL} failed, falling back to ${GEMINI_MODEL}: ${JSON.stringify(
+        snippet
+      )}`
+    );
+    return await fallback(buffer, normalizedMime, fileName);
+  }
+}
+
+export async function ingestAudioWithGemini(
+  buffer: Buffer,
+  mimeType: string,
+  fileName: string
+): Promise<AudioIngestResult> {
+  return runAudioIngestPipeline(buffer, mimeType, fileName);
 }
 
 export interface AnalyzeProjectInput {

@@ -198,6 +198,17 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidRequirementChecks(checks) {
+      return checks == null || (
+        checks is map &&
+        checks.keys().hasAll(['explicit', 'vague', 'placement']) &&
+        checks.keys().hasOnly(['explicit', 'vague', 'placement']) &&
+        checks.explicit in ['pass', 'weak', 'fail', 'unavailable'] &&
+        (checks.vague == null || checks.vague is bool) &&
+        checks.placement in ['suggested', 'uncertain', 'unavailable']
+      );
+    }
+
     function isValidRequirement(data, projectId, requirementId) {
       return data.keys().hasAll([
           'id', 'projectId', 'ownerId', 'title', 'description', 'category',
@@ -209,7 +220,7 @@ service cloud.firestore {
           'id', 'projectId', 'ownerId', 'title', 'description', 'category',
           'sourceId', 'location', 'quote', 'quoteVerified', 'decisionNeeded',
           'questionForClient', 'sectionId', 'assigneeId', 'origin',
-          'reviewed', 'completed', 'clientConfirmed', 'createdAt', 'updatedAt'
+          'reviewed', 'completed', 'clientConfirmed', 'checks', 'createdAt', 'updatedAt'
         ]) &&
         data.id == requirementId &&
         isValidId(data.id) &&
@@ -233,6 +244,7 @@ service cloud.firestore {
         (!data.completed || data.reviewed) &&
         (data.category != 'missing' || data.quote == null) &&
         data.clientConfirmed in ['not_sent', 'awaiting', 'confirmed'] &&
+        (!('checks' in data) || isValidRequirementChecks(data.checks)) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
@@ -425,7 +437,7 @@ service cloud.firestore {
             incoming().diff(existing()).affectedKeys().hasOnly([
               'title', 'description', 'category', 'sourceId', 'location', 'quote',
               'quoteVerified', 'decisionNeeded', 'questionForClient',
-              'sectionId', 'assigneeId', 'reviewed', 'completed', 'updatedAt'
+              'sectionId', 'assigneeId', 'reviewed', 'completed', 'checks', 'updatedAt'
             ])
           );
 

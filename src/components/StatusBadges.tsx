@@ -12,8 +12,10 @@ import {
 } from 'lucide-react';
 import type {
   AnalysisRunState,
+  ChecksRunStatus,
   ClientConfirmationStatus,
   RequirementCategory,
+  RequirementChecks,
   SourceStatus,
 } from '../lib/types';
 
@@ -60,6 +62,78 @@ export const QuoteUnverifiedBadge: React.FC = () => (
     <span>Quote not verified</span>
   </span>
 );
+
+export const AUTOMATED_NOT_STATED_TEXT = 'Not clearly stated in the source (automated check)';
+
+export const RequirementCheckBadges: React.FC<{
+  checks?: RequirementChecks | null;
+  decisionNeeded?: string | null;
+}> = ({ checks, decisionNeeded }) => {
+  const isExplicitFail =
+    checks?.explicit === 'fail' || decisionNeeded === AUTOMATED_NOT_STATED_TEXT;
+  const isExplicitWeak = !isExplicitFail && checks?.explicit === 'weak';
+  const isVague = checks?.vague === true;
+
+  if (!isExplicitFail && !isExplicitWeak && !isVague) {
+    return null;
+  }
+
+  return (
+    <>
+      {isExplicitFail && (
+        <span
+          title="Automated check found this is not clearly stated as something to build in the cited source (e.g., implied or a client dependency)."
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-bg text-on-error-bg text-label-sm border border-error/25 shrink-0"
+        >
+          <ShieldAlert className="w-3 h-3 text-error shrink-0" />
+          <span>Not clearly stated</span>
+        </span>
+      )}
+      {isExplicitWeak && (
+        <span
+          title="Automated check found only partial or indirect support in the source — verify the wording carefully."
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-unclear-bg text-on-unclear-bg text-label-sm border border-unclear/25 shrink-0"
+        >
+          <AlertTriangle className="w-3 h-3 text-unclear shrink-0" />
+          <span>Needs a closer look</span>
+        </span>
+      )}
+      {isVague && (
+        <span
+          title="Automated clarity check flagged vague or subjective wording that should be clarified into concrete acceptance criteria."
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-unclear-bg text-on-unclear-bg text-label-sm border border-unclear/25 shrink-0"
+        >
+          <HelpCircle className="w-3 h-3 text-unclear shrink-0" />
+          <span>Vague wording</span>
+        </span>
+      )}
+    </>
+  );
+};
+
+export const ExtraChecksLabel: React.FC<{ checksStatus?: ChecksRunStatus }> = ({
+  checksStatus,
+}) => {
+  if (!checksStatus) return null;
+  if (checksStatus === 'done') {
+    return (
+      <span
+        title="Automated checks for source explicitness, wording clarity, and section sorting completed."
+        className="text-label-md text-secondary-text"
+      >
+        Extra checks: done
+      </span>
+    );
+  }
+  return (
+    <span
+      title="Automated extra checks were unavailable or timed out during this analysis run; extracted requirements remain intact."
+      className="text-label-md text-secondary-text"
+    >
+      Extra checks: unavailable
+    </span>
+  );
+};
 
 export const SourceStatusBadge: React.FC<{ status: SourceStatus }> = ({ status }) => {
   if (status === 'ready') {

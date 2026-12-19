@@ -6,6 +6,7 @@ import {
   type CreateRequirementInput,
   type CreateSourceInput,
   type ProjectDocument,
+  type RequirementChecks,
   type StudioMember,
   type UpdateRequirementInput,
   type WorkspaceSettings,
@@ -117,6 +118,29 @@ export function sanitizeStudioRoles(roles: string[]): string[] {
   return cleaned.length > 0 ? cleaned : [...DEFAULT_STUDIO_ROLES];
 }
 
+export function sanitizeRequirementChecks(raw: unknown): RequirementChecks | null {
+  if (raw === null || raw === undefined || typeof raw !== 'object') {
+    return null;
+  }
+  const obj = raw as Record<string, unknown>;
+  const explicit: RequirementChecks['explicit'] =
+    obj.explicit === 'pass' ||
+    obj.explicit === 'weak' ||
+    obj.explicit === 'fail' ||
+    obj.explicit === 'unavailable'
+      ? obj.explicit
+      : 'unavailable';
+  const vague: boolean | null =
+    typeof obj.vague === 'boolean' ? obj.vague : null;
+  const placement: RequirementChecks['placement'] =
+    obj.placement === 'suggested' ||
+    obj.placement === 'uncertain' ||
+    obj.placement === 'unavailable'
+      ? obj.placement
+      : 'unavailable';
+  return { explicit, vague, placement };
+}
+
 export function validateProjectInput(input: CreateProjectInput): string | null {
   const name = input.name.trim();
   const clientName = input.clientName.trim();
@@ -197,6 +221,26 @@ export function validateRequirementInput(
   }
   if (input.category === 'missing' && input.quote) {
     return 'Missing requirements cannot have a source quote.';
+  }
+  if ('checks' in input && input.checks !== undefined && input.checks !== null) {
+    const c = input.checks as unknown as Record<string, unknown>;
+    if (
+      typeof c !== 'object' ||
+      !(
+        c.explicit === 'pass' ||
+        c.explicit === 'weak' ||
+        c.explicit === 'fail' ||
+        c.explicit === 'unavailable'
+      ) ||
+      !(c.vague === null || typeof c.vague === 'boolean') ||
+      !(
+        c.placement === 'suggested' ||
+        c.placement === 'uncertain' ||
+        c.placement === 'unavailable'
+      )
+    ) {
+      return 'Invalid automated check metadata on requirement.';
+    }
   }
   return null;
 }

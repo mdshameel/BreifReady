@@ -11,7 +11,7 @@ import {
   type WorkspaceMode,
 } from '../lib/types';
 import { validateRequirementInput } from '../lib/validation';
-import { ClientConfirmationBadge } from './StatusBadges';
+import { ClientConfirmationBadge, RequirementCheckBadges } from './StatusBadges';
 
 interface RequirementModalProps {
   mode: 'create' | 'edit';
@@ -184,6 +184,20 @@ export const RequirementModal: React.FC<RequirementModalProps> = ({
               <span>{error}</span>
             </div>
           )}
+
+          {mode === 'edit' &&
+            initialRequirement &&
+            (initialRequirement.checks?.explicit === 'fail' ||
+              initialRequirement.checks?.explicit === 'weak' ||
+              initialRequirement.checks?.vague === true) && (
+              <div className="flex items-center gap-2 flex-wrap px-3.5 py-2.5 rounded-md bg-surface-secondary/60 border border-outline">
+                <span className="text-label-sm text-secondary-text">Automated checks:</span>
+                <RequirementCheckBadges
+                  checks={initialRequirement.checks}
+                  decisionNeeded={initialRequirement.decisionNeeded}
+                />
+              </div>
+            )}
 
           {/* Title */}
           <div>
